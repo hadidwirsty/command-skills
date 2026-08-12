@@ -1,19 +1,9 @@
-# Personal AI agent config — not shared with the team, kept local only.
-.gemini/
-.claude/
-.agents/
+# OS & Temporary files
+.DS_Store
+*.tmp
+*.log
 
-# Copilot config — kept personal for now (not the whole .github/ folder,
-# in case CI workflows / issue templates get added there later).
-.github/copilot-instructions.md
-.github/prompts/
-.github/skills/
-
-# Generated context/memory files these agents write into a project.
-GEMINI.md
-CLAUDE.md
-
-# Generated docs from these commands (debugging sessions, implementation plans).
-# Remove these two lines if you WANT to share debug logs / plans via git.
+# Generated temporary debugging logs or temporary execution plans
 docs/debugging/
 docs/plans/
+
