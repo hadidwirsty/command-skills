@@ -1,6 +1,6 @@
 # 🚀 Command Skills — Panduan Lengkap Skills & Workflows Global
 
-Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (23 Skills) dan **Workflows** (16 Workflows) yang terpasang secara global di **Antigravity IDE/CLI**, **Claude Code**, dan **Gemini CLI**.
+Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (25 Skills) dan **Workflows** (18 Workflows) yang terpasang secara global di **Antigravity IDE/CLI**, **Claude Code**, dan **Gemini CLI**.
 
 ---
 
@@ -22,9 +22,9 @@ Setiap pengembangan fitur atau proyek baru mengikuti alur 5 tahap terstruktur:
 
 ---
 
-## 📑 Daftar Perintah Workflows Global (16 Workflows)
+## 📑 Daftar Perintah Workflows Global (18 Workflows)
 
-Semua workflow dapat dipicu dengan mengtik `/` di chat Antigravity IDE atau terminal CLI:
+Semua workflow dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau terminal CLI:
 
 | Perintah Workflow | Deskripsi Singkat | Kapan Digunakan |
 |---|---|---|
@@ -38,6 +38,8 @@ Semua workflow dapat dipicu dengan mengtik `/` di chat Antigravity IDE atau term
 | **`/scaffold-commit`** | Hasilkan pesan commit yang mematuhi standar *Conventional Commits*. | Sebelum membuat git commit untuk perubahan di staging. |
 | **`/scaffold-merge`** | Hasilkan judul & deskripsi Pull/Merge Request otomatis dari git diff. | Saat hendak membuka PR di GitHub/GitLab. |
 | **`/scaffold-debug`** | Sesi debugging hipotesis-terstruktur untuk bug sulit atau flaky test. | Saat terjadi bug misterius atau kegagalan sistemik. |
+| **`/scaffold-study`** | Sesi belajar aktif (Active-Recall), kuis konsep/RFC, dan pembuat cheat sheet. | Saat ingin mempelajari konsep baru, RFC, atau kode sulit. |
+| **`/scaffold-unvibe`** | Sesi Code Ownership (Anti Vibe-Coding) & latihan reimplementasi kode AI. | Setelah sesi koding AI untuk menguasai kembali logika kode. |
 | **`/scaffold-setup`** | Deteksi stack teknis & jalankan lingkungan dev lokal dari nol. | Saat pertama kali meng-clone repositori baru. |
 | **`/scaffold-security-review`** | Audit keamanan OWASP (injeksi, autentikasi, sanitasi input, secret). | Sebelum merilis fitur yang menyentuh data sensitif/API. |
 | **`/scaffold-a11y-audit`** | Audit aksesibilitas UI (WCAG 2.1 AA, keyboard nav, screen reader). | Setelah membangun atau mengubah komponen frontend. |
@@ -47,9 +49,9 @@ Semua workflow dapat dipicu dengan mengtik `/` di chat Antigravity IDE atau term
 
 ---
 
-## 🛠️ Panduan Skills Global (23 Skills)
+## 🛠️ Panduan Skills Global (25 Skills)
 
-Skills terbagi menjadi 2 kategori utama:
+Skills terbagi menjadi 3 kategori utama:
 
 ### A. Process & Discipline Skills (Aturan Kedisiplinan AI)
 
@@ -78,61 +80,62 @@ Skills terbagi menjadi 2 kategori utama:
 12. **`using-superpowers`**
     - *Fungsi:* Aturan utama memicu skill yang relevan sebelum melakukan respon/tindakan apapun.
 
-### B. Technical & Architecture Skills (Standar Koding & Domain)
+### B. Learning & Code Ownership Skills (Edukatif & Anti Vibe-Coding)
 
-13. **`clean-code-standards`**
+13. **`study`**
+    - *Fungsi:* Sesi belajar aktif (active-recall), tanya jawab kuis (maks 5 soal), validasi jawaban, dan distilasi cheat sheet Markdown terstruktur.
+14. **`unvibe`**
+    - *Fungsi:* Mengambil alih kepemilikan kode AI (*code ownership*), latihan reimplementasi fungsi LeetCode-style di `.unvibe/`, dan pencatatan pemahaman.
+
+### C. Technical & Architecture Skills (Standar Koding & Domain)
+
+15. **`clean-code-standards`**
     - *Fungsi:* Standar koding universal (TS/React, Vue, Python, Go, Java) untuk import ordering, naming convention, dan struktur internal file.
-14. **`technical-constitution`**
+16. **`technical-constitution`**
     - *Fungsi:* Konstitusi teknis tertinggi project untuk arsitektur, ketahanan error, dan TDD.
-15. **`database-design`**
+17. **`database-design`**
     - *Fungsi:* Konvensi migrasi DB, strategi indeks, dan pola expand-contract schema.
-16. **`api-contract-sync`**
+18. **`api-contract-sync`**
     - *Fungsi:* Menjaga sinkronisasi tipe API frontend & backend berbasis OpenAPI / JSON Schema.
-17. **`frontend-design`**
+19. **`frontend-design`**
     - *Fungsi:* Pengarah estetika UI modern (typography, warna, mikro-animasi) tanpa placeholder.
-18. **`knowledge-searching`**
+20. **`knowledge-searching`**
     - *Fungsi:* Pencarian dokumentasi & contoh kode untuk pustaka/framework luar.
-19. **`debugging-protocol`**
+21. **`debugging-protocol`**
     - *Fungsi:* Protokol pelacakan bug sistematis berbasis hipotesis empiris.
-20. **`opensource-readme-generator`**
+22. **`opensource-readme-generator`**
     - *Fungsi:* Template penulisan README.md kelas dunia untuk repositori open-source.
-21. **`sequential-thinking`**
+23. **`sequential-thinking`**
     - *Fungsi:* Penalaran reflektif bertahap untuk pemecahan masalah yang sangat rumit.
-22. **`running-coach-analysis`**
+24. **`running-coach-analysis`**
     - *Fungsi:* Analisis coaching lari profesional berbasis data Intervals.icu MCP.
-23. **`training-load-analysis`**
+25. **`training-load-analysis`**
     - *Fungsi:* Interpretasi beban latihan atlet (CTL, ATL, TSB, Ramp Rate).
 
 ---
 
 ## 💡 Tutorial Penggunaan Praktis Harian
 
-### Skenario 1: Membangun Fitur Baru Dari Nol
+### Skenario 1: Belajar Konsep Teknis Baru (`/scaffold-study`)
+```text
+/scaffold-study cgnat
+```
+*AI menjelaskan teori CGNAT berdasarkan RFC resmi, menguji pemahaman Anda dengan 3-5 kuis active-recall, dan menyimpan catatan cheat sheet rapi ke folder catatan Anda.*
 
-1. **Langkah 1 (Brainstorming):**
-   ```text
-   /scaffold-brainstorm Saya ingin membuat fitur sistem notifikasi pengingat latihan otomatis
-   ```
-   *Agent akan berdiskusi satu per satu, mengusulkan 2-3 pendekatan, dan membuat dokumen `docs/specs/YYYY-MM-DD-notifikasi-latihan-design.md`.*
+### Skenario 2: Menguasai Kode Buatan AI (`/scaffold-unvibe`)
+```text
+/scaffold-unvibe
+```
+*AI memeriksa git diff terakhir, memilih fungsi yang paling kompleks, meminta Anda menjelaskan logikanya, lalu menyiapkan latihan LeetCode-style di folder `.unvibe/` agar Anda mengimplementasikan ulang fungsi tersebut.*
 
-2. **Langkah 2 (Planning):**
-   ```text
-   /scaffold-plan
-   ```
-   *Agent akan membaca dokumen desain tadi dan menguraikannya menjadi daftar tugas teknis di `docs/plans/YYYY-MM-DD-notifikasi-latihan-1.md`.*
-
-3. **Langkah 3 (Execution):**
-   ```text
-   /scaffold-execute
-   ```
-   *Agent akan mengeksekusi tugas-tugas tersebut dalam batch dengan alur TDD dan verifikasi empiris.*
-
-4. **Langkah 4 (Review & Finish):**
-   ```text
-   /scaffold-review
-   /scaffold-finish
-   ```
-   *Agent melakukan audit kode, memastikan tes lulus 100%, lalu menawarkan opsi merge ke `main` atau push ke PR.*
+### Skenario 3: Membangun Fitur Baru Dari Nol
+```text
+1. /scaffold-brainstorm <ide fitur>   ➔ Diskusikan konsep & buat dokumen spesifikasi desain
+2. /scaffold-plan                    ➔ Uraikan desain menjadi tugas teknis bite-sized (TDD)
+3. /scaffold-execute                 ➔ Eksekusi plan dalam batch terkontrol
+4. /scaffold-review                  ➔ Audit kualitas kode & standar teknis
+5. /scaffold-finish                  ➔ Verifikasi tes akhir & merge branch
+```
 
 ---
 
@@ -144,4 +147,4 @@ Seluruh skill di repositori ini terhubung ke direktori global sistem via **Symli
 - **Gemini CLI:** `~/.gemini/skills/`
 - **Global Fallback:** `~/.agents/skills/`
 
-Setiap kali Anda mengubah file `.agents/skills/<nama-skill>/SKILL.md` di repositori ini, seluruh tools AI di sistem Anda akan secara otomatis menggunakan versi terbaru tanpa perlu copy-paste!
+Setiap kali Anda mengubah file di repositori ini, seluruh tools AI di sistem Anda akan secara otomatis menggunakan versi terbaru tanpa perlu copy-paste!
