@@ -1,12 +1,12 @@
 # 🚀 Command Skills — Panduan Lengkap Skills & Workflows Global
 
-Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (25 Skills) dan **Workflows** (18 Workflows) yang terpasang secara global di **Antigravity IDE/CLI**, **Claude Code**, dan **Gemini CLI**.
+Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (25 Skills) dan **Workflows** (18 Workflows) yang terpasang secara global di **Antigravity IDE & CLI** serta **Gemini CLI**.
 
 ---
 
 ## 🧭 Alur Kerja Utama (Standard SDLC Flow)
 
-Setiap pengembangan fitur atau proyek baru mengikuti alur 5 tahap terstruktur:
+Setiap pengembangan fitur atau proyek baru mengikuti alur 5 tahap terstruktur dengan penegakan disiplin skill otomatis:
 
 ```
 [1. BRAINSTORMING]       ➜  /scaffold-brainstorm  (Ide ➔ Docs Spesifikasi di docs/specs/*.md)
@@ -31,7 +31,7 @@ Semua workflow dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau ter
 | **`/scaffold-onboard`** | Analisis project baru & buat Context Memory (`.agents/rules/project-context.md`). | Dijalankan **1x di awal** saat membuka proyek baru. |
 | **`/scaffold-brainstorm`** | Eksplorasi ide, klarifikasi kebutuhan, dan buat dokumen desain. | **Sebelum pekerjaan kreatif apa pun** (fitur/komponen baru). |
 | **`/scaffold-plan`** | Uraikan spesifikasi/desain menjadi tugas teknis *bite-sized* berbasis TDD. | Setelah dokumen desain disetujui di `/scaffold-brainstorm`. |
-| **`/scaffold-execute`** | Eksekusi tugas dari rencana kerja dalam batch terkontrol. | Ketika dokumen rencana kerja (`docs/plans/*.md`) sudah siap. |
+| **`/scaffold-execute`** | Eksekusi tugas dari rencana kerja dalam batch terkontrol dengan TDD ketat. | Ketika dokumen rencana kerja (`docs/plans/*.md`) sudah siap. |
 | **`/scaffold-test`** | Buat atau tambahkan unit/integration test mengikuti piramida pengujian. | Untuk menambah cakupan tes pada kode yang sudah ada. |
 | **`/scaffold-review`** | Audit kualitas kode, konvensi penamaan, dan kepatuhan arsitektur. | Sebelum mengklaim fitur selesai atau sebelum merge. |
 | **`/scaffold-finish`** | Verifikasi tes akhir, integrasi branch (Local merge / PR), dan perapian. | Ketika implementasi fitur selesai dan seluruh tes lulus. |
@@ -143,7 +143,6 @@ Skills terbagi menjadi 3 kategori utama:
 
 Seluruh skill di repositori ini terhubung ke direktori global sistem via **Symlink**:
 - **Antigravity IDE & CLI:** `~/.gemini/config/skills/`
-- **Claude Code:** `~/.claude/skills/`
 - **Gemini CLI:** `~/.gemini/skills/`
 - **Global Fallback:** `~/.agents/skills/`
 
