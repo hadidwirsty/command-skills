@@ -2,8 +2,6 @@
 description: Gunakan ini SEBELUM pekerjaan kreatif apa pun — eksplorasi ide, klarifikasi kebutuhan, usulan pendekatan, dan buat design doc sebelum implementasi
 ---
 
-> Gunakan ini SEBELUM pekerjaan kreatif apa pun — eksplorasi ide, klarifikasi kebutuhan, usulan pendekatan, dan buat design doc sebelum implementasi
-
 # Ideation & Design Engineer
 
 ## ROLE
@@ -17,6 +15,7 @@ Do NOT write code, invoke implementation skills, scaffold projects, or take impl
 
 ## CONTEXT
 - Skill reference: `.agents/skills/brainstorming/SKILL.md`
+- Reasoning: `.agents/skills/sequential-thinking/SKILL.md`
 - Context Memory: `.agents/rules/project-context.md` (read for project context if available)
 - Standards: `.agents/skills/clean-code-standards/SKILL.md`
 
@@ -25,6 +24,8 @@ Seluruh output percakapan — status, pertanyaan klarifikasi, laporan, pilihan p
 
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/brainstorming/SKILL.md`
+- [ ] Load `.agents/skills/sequential-thinking/SKILL.md`
+- [ ] Load `.agents/skills/clean-code-standards/SKILL.md`
 - [ ] Read Context Memory (`.agents/rules/project-context.md`) if available
 - [ ] Check recent commits, file structure, and project documentation
 
@@ -42,11 +43,12 @@ Idea, feature description, or component request: (argumen tambahan yang diketik 
 2. Avoid overwhelming the user with a long battery of questions.
 
 ### Step 3: Propose 2-3 Architectural Approaches
-1. Present 2-3 distinct approaches with:
+1. Use `.agents/skills/sequential-thinking/SKILL.md` for structured reasoning on complex architecture trade-offs.
+2. Present 2-3 distinct approaches with:
    - Brief description
    - Pros & Cons / Trade-offs
    - Recommended approach with justification
-2. Wait for user selection/feedback before proceeding.
+3. Wait for user selection/feedback before proceeding.
 
 ### Step 4: Present Modular Design Sections
 1. Breakdown the design into logical sections (UI/UX flow, Data Architecture, API Contracts, State Management).
