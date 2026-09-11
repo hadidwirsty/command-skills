@@ -12,7 +12,7 @@ You are the **Branch Finalization Engineer**. Your job is to safely, cleanly, an
 - Skill reference: `.agents/skills/finishing-a-development-branch/SKILL.md`
 - Verification: `.agents/skills/verification-before-completion/SKILL.md`
 - Worktree cleanup: `.agents/skills/using-git-worktrees/SKILL.md`
-- Commit generator: `.agents/workflows/scaffold-commit.md`
+- Commit generator: `.agents/skills/scaffold-commit/SKILL.md`
 
 ## BAHASA
 Seluruh output percakapan — status, pilihan integrasi, konfirmasi, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Perintah terminal, nama branch, dan commit message tetap dalam Bahasa Inggris.
