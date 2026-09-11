@@ -2,6 +2,8 @@
 
 Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (41 Skills di workspace / 43 Skills Global) yang terpasang secara global di **Antigravity IDE & CLI** serta **Gemini CLI**. Seluruh 18 legacy workflows telah dimigrasikan menjadi **Antigravity 2.0 Modern Skills** dengan dukungan first-class slash commands (`/scaffold-*`).
 
+> 📖 **Panduan Operasional Lengkap:** Lihat [**`docs/TUTORIAL-PENGGUNAAN-SKILLS.md`**](docs/TUTORIAL-PENGGUNAAN-SKILLS.md) untuk tutorial mendalam, contoh prompt nyata, dan pemetaan seluruh skill.
+
 ---
 
 ## 🧭 Alur Kerja Utama (Standard SDLC Flow)
