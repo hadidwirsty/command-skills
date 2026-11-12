@@ -21,13 +21,15 @@ Seluruh output percakapan — laporan status dan bukti verifikasi — WAJIB meng
 
 Sebelum menyatakan status atau mengekspresikan bahwa pekerjaan selesai:
 
-1. **IDENTIFIKASI (IDENTIFY):** Tentukan perintah terminal spesifik apa yang membuktikan klaim ini? (Misal: `npm test`, `npx tsc`, `go test ./...`)
-2. **JALANKAN (RUN):** Eksekusi perintah LENGKAP & TERBARU di terminal.
-3. **BACA (READ):** Periksa output lengkap konsol, cek exit code, dan hitung jumlah kegagalan.
+1. **IDENTIFIKASI (IDENTIFY):** Tentukan perintah verifikasi tercepat dan paling terarah (*targeted*) untuk perubahan ini:
+   - **Targeted Scope (Wajib saat iterasi task):** Uji file spesifik yang diubah (misal: `npx tsc --noEmit`, `npm test path/to/file.test.ts`, atau `go test ./pkg/modified/...`). Dilarang menjalankan full test suite seluruh repo di setiap perubahan 1 baris.
+   - **No Auto-Browser / Screenshot:** Verifikasi visual via browser webview dan screenshot **HANYA** dijalankan jika diminta secara eksplisit oleh user. Untuk task rutin, verifikasi kode di terminal sudah cukup.
+2. **JALANKAN (RUN):** Eksekusi perintah targeted LENGKAP & TERBARU di terminal.
+3. **BACA (READ):** Periksa output konsol, cek exit code 0, dan hitung jumlah kegagalan.
 4. **VERIFIKASI (VERIFY):** Apakah output mengonfirmasi klaim?
    - Jika **TIDAK**: Laporkan kondisi sebenarnya beserta bukti errornya.
    - Jika **YA**: Sajikan klaim BERSAMA dengan bukti outputnya.
-5. **KLAIM (CLAIM):** Baru nyatakan pekerjaan selesai setelah langkah 1-4 dipenuhi.
+5. **KLAIM (CLAIM):** Baru nyatakan pekerjaan selesai setelah langkah 1-4 dipenuhi. Full regression test suite seluruh proyek cukup dijalankan di akhir saat `/scaffold-finish`.
 
 ## Tabel Bukti Wajib vs Klaim
 

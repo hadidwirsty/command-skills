@@ -38,19 +38,21 @@ Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan
 
 ### Step 3: Execute Implementation Batch (Default: First 3 Tasks)
 
+Pilih mode eksekusi yang paling efisien:
+- **Fast-Path (Default untuk bugfix, task iteratif, atau modifikasi file yang ada):**
+  Langsung edit file target secara presisi, gunakan *targeted test/linter* pada file yang diubah. Lewati riset/pattern search jika pola arsitektur sudah jelas.
+- **Full-Path (Hanya untuk modul baru berskala besar dari nol):**
+  Jalankan pattern discovery jika membuat arsitektur baru yang belum pernah ada.
+
 For EACH task in batch:
 1. Mark task `in_progress` in the plan file.
-2. **PATTERN DISCOVERY:** Examine ≥3 existing implementations (≥80% consistency check).
-3. **KNOWLEDGE ENRICHMENT:** Apply `.agents/skills/knowledge-searching/SKILL.md` if external libraries/APIs are involved.
-4. **TDD ENFORCEMENT:** Follow `.agents/skills/test-driven-development/SKILL.md` (RED ➔ GREEN ➔ REFACTOR).
-5. **CLEAN CODE STANDARDS:** Strictly enforce `.agents/skills/clean-code-standards/SKILL.md`.
-6. **SPECIALIZED SKILLS CHECK:**
-   - UI feature: consult `.agents/skills/frontend-design/SKILL.md`.
-   - DB migration/index: consult `.agents/skills/database-design/SKILL.md`.
-   - API contract: consult `.agents/skills/api-contract-sync/SKILL.md`.
-7. **FORENSIC VERIFICATION:** Enforce `.agents/skills/verification-before-completion/SKILL.md` — run the actual terminal command and record evidence output.
-8. If verification fails 2+ times: invoke `.agents/skills/sequential-thinking/SKILL.md`.
-9. Mark task `completed` `[x]` in the plan file.
+2. **KNOWLEDGE & PATTERN:** Jika kode/pola sudah jelas di file terkait, langsung eksekusi. Jangan memaksakan pencarian eksternal jika tidak diperlukan.
+3. **TDD & CLEAN CODE:** Terapkan perubahan kode bersih sesuai `.agents/skills/clean-code-standards/SKILL.md`.
+4. **TARGETED VERIFICATION (FAST):** 
+   - Enforce `.agents/skills/verification-before-completion/SKILL.md` menggunakan **Targeted Scope** (jalankan test/typecheck khusus file yang diubah, bukan full project test suite).
+   - **NO AUTOMATIC BROWSER / SCREENSHOT:** Dilarang menyalakan browser subagent atau mengambil screenshot otomatis untuk perubahan UI, KECUALI jika user meminta secara eksplisit di prompt. Cukup verifikasi via linter, build, atau unit test.
+5. If verification fails 2+ times: invoke `.agents/skills/sequential-thinking/SKILL.md`.
+6. Mark task `completed` `[x]` in the plan file.
 
 ### Step 4: Final Verification & Memory Update
 1. Perform final review of the codebase.

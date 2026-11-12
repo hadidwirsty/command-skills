@@ -3,7 +3,21 @@
 Rule ini berlaku untuk workspace `command-skills`. Set aktivasinya ke **Always On** lewat panel Customization > Rules di Antigravity supaya selalu disertakan di setiap request.
 
 ## Bahasa
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — gunakan **Bahasa Indonesia**. Kode, path file, commit message, dan identifier teknis tetap dalam Bahasa Inggris.
+### 1. Output Percakapan
+Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — **WAJIB menggunakan Bahasa Indonesia**.
+
+### 2. Wording Antarmuka Pengguna (UI Copywriting)
+Seluruh teks yang tampil di layar pengguna — judul halaman, label tombol, placeholder, modal, notifikasi toast, badge status, tooltip, dan teks deskripsi — **WAJIB menggunakan Bahasa Indonesia murni yang konsisten dan TIDAK BOLEH dicampur dengan Bahasa Inggris**.
+Contoh penyesuaian wajib:
+- *Order Ritase* → *Tambah Ritase* / *Catat Ritase*
+- *Total Trips* → *Total Ritase*
+- *Fleet* → *Armada*
+- *Dashboard* → *Dasbor* / *Beranda Operasional*
+- *Due Soon* → *Segera Jatuh Tempo*
+- *Draft* → *Draf* / *Konsep*
+
+### 3. Kode & Identifier Teknis
+Kode program, nama variabel, schema database, tipe TypeScript, rute API internal, path file, dan commit message tetap menggunakan **Bahasa Inggris**.
 
 ## Standar Wajib
 - Ikuti konvensi kode di `.agents/skills/clean-code-standards/SKILL.md` untuk semua file yang ditulis/diubah.

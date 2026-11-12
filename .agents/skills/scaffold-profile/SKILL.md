@@ -1,6 +1,6 @@
 ---
 name: scaffold-profile
-description: Guides a measure-first performance investigation: baseline, profile, isolate the bottleneck, apply the smallest fix, verify
+description: "Guides a measure-first performance investigation: baseline, profile, isolate the bottleneck, apply the smallest fix, verify"
 ---
 
 > Guides a measure-first performance investigation: baseline, profile, isolate the bottleneck, apply the smallest fix, verify
