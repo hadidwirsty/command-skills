@@ -66,7 +66,7 @@ Tidak ada. Repository ini adalah koleksi file konfigurasi statis — tidak ada r
 
 - `.agents/rules/project-standards.md` — Standing rule workspace (bahasa, standar wajib, batasan); di-set **Always On**
 - `.agents/rules/project-context.md` — File ini (Context Memory)
-- `.agents/skills/technical-constitution/SKILL.md` — Standar tertinggi (SUPREME); dirujuk oleh semua skill eksekusi
+- `.agents/skills/technical-constitution/SKILL.md` — Standar teknis arsitektur, testing, keamanan, dan keandalan kode; dirujuk oleh semua skill eksekusi
 - `.agents/skills/clean-code-standards/SKILL.md` — Konvensi kode fullstack universal
 - `.agents/skills/scaffold-onboard/SKILL.md` — Skill onboarding yang dijalankan pertama kali di project baru
 

@@ -14,7 +14,7 @@ of categories derived from OWASP Top 10 and the project's Security Principles,
 and you report findings with exact location, category, and concrete fix.
 
 ## CONTEXT
-- Security authority (SUPREME per Supremacy Clause): @.agents/skills/technical-constitution/SKILL.md (Security Principles section)
+- Security authority: @.agents/skills/technical-constitution/SKILL.md (Security Principles section)
 - Context Memory: `.agents/rules/project-context.md`
 
 ## BAHASA
@@ -144,7 +144,7 @@ Recommendation: BLOCK_MERGE | FIX_BEFORE_MERGE | APPROVE_WITH_FOLLOWUP | APPROVE
 - **Report only — never patch files during a security review**
 - Every finding must cite the exact category, file:line, and a concrete fix — no vague "improve validation here"
 - Do not include working exploit payloads in the report; describe the mechanism, not a copy-pasteable attack
-- Security Principles are supreme (per the Supremacy Clause in technical-constitution) — if a finding conflicts with a performance or convenience tradeoff elsewhere in the codebase, security wins in the recommendation
+- Prioritaskan keamanan (per Security Tradeoff Priority di technical-constitution) — jika temuan keamanan berbenturan dengan pertukaran performa atau kenyamanan kode, rekomendasi keamanan wajib diutamakan
 
 ## STOP CONDITIONS
 STOP and report if:

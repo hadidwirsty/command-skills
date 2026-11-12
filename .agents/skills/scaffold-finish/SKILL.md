@@ -34,12 +34,14 @@ Present the standard choice menu to the user:
 1. **Merge locally into main** (fast-forward if possible)
 2. **Push to remote and create Pull Request** (via GitHub CLI `gh pr create` or web link)
 3. **Keep branch as-is** (do not merge yet, push to remote)
-4. **Discard changes** (requires explicit typed confirmation)
+4. **Discard changes (DESTRUCTIVE)** (requires listing unmerged changes, warning user, and explicit typed confirmation)
 
 Wait for user selection before taking any action.
 
 ### Step 3: Execute Selected Option & Worktree Cleanup
 1. If Option 1 (Merge locally): checkout `main`, merge, run verification tests on `main`.
 2. If Option 2 (PR): push branch, trigger `/scaffold-merge` or generate PR title/description.
-3. If working inside a git worktree: cleanup worktree according to `.agents/skills/using-git-worktrees/SKILL.md`.
-4. Delete local feature branch if merged.
+3. If Option 3 (Keep as-is): leave branch and worktree intact.
+4. If Option 4 (Discard changes): display summary of unmerged commits/diff, warn user of permanent loss, and require explicit typed confirmation before executing any deletion. Never run `git reset --hard` or `git clean -fd` without specific approval.
+5. If working inside a git worktree (and branch was merged or pushed): cleanup worktree according to `.agents/skills/using-git-worktrees/SKILL.md`.
+6. Delete local feature branch only if merged.

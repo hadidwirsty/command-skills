@@ -1,6 +1,6 @@
 ---
 name: study
-description: Sesi pembelajaran interaktif berbasis active-recall dan pembuatan cheat sheet. Menjelaskan konsep teknis/RFC/pola kode dengan analogi & grounding resmi, menguji pemahaman user lewat kuis bertahap (maks 5 soal), memvalidasi jawaban, dan merangkum intisari ke dalam catatan Markdown.
+description: "Panduan metodologi pembelajaran aktif (active-recall) dan distilasi catatan teknis ke format Markdown cheat sheet dengan grounding dokumen resmi"
 ---
 
 # Study (Active-Recall Learning & Note Distillation)

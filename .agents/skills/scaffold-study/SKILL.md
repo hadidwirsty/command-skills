@@ -1,6 +1,6 @@
 ---
 name: scaffold-study
-description: Memulai sesi belajar mandiri aktif (active-recall), menguji pemahaman konsep teknis/RFC lewat kuis, dan merangkum cheat sheet Markdown.
+description: "Workflow interaktif (slash command /scaffold-study) untuk memandu sesi belajar mandiri aktif (active-recall), kuis pemahaman, dan distilasi catatan"
 ---
 
 # Study & Active-Recall Session
@@ -13,7 +13,7 @@ Seluruh output percakapan — penjelasan konsep, pertanyaan kuis, umpan balik ev
 
 ## CONTEXT
 - Standar Kepatuhan: `.agents/skills/clean-code-standards/SKILL.md`
-- Pedoman Skill: `.agents/skills/study/SKILL.md`
+- Pedoman Metodologi & Aset Catatan: `.agents/skills/study/SKILL.md`
 
 ## ALUR KERJA
 
@@ -30,5 +30,5 @@ Seluruh output percakapan — penjelasan konsep, pertanyaan kuis, umpan balik ev
 1. Evaluasi jawaban user. Jika benar, beri konfirmasi teknis singkat. Jika keliru, berikan petunjuk konstruktif dan minta user mencoba lagi.
 
 ### Langkah 4: Rangkum & Simpan Catatan (Cheat Sheet)
-1. Simpan intisari materi ke folder catatan (default `./docs/notes/` atau `~/Documents/notes/<kategori>/<slug-topik>.md`).
+1. Terapkan konfigurasi direktori, pengorganisasian kategori, dan format cheat sheet Markdown terstruktur sesuai panduan di `.agents/skills/study/SKILL.md`.
 2. Format catatan bersih, rapi, dan mudah dibaca kembali di masa depan.

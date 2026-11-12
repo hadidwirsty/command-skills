@@ -1,6 +1,6 @@
 ---
 name: scaffold-brainstorm
-description: Gunakan ini SEBELUM pekerjaan kreatif apa pun — eksplorasi ide, klarifikasi kebutuhan, usulan pendekatan, dan buat design doc sebelum implementasi
+description: "Workflow interaktif (slash command /scaffold-brainstorm) untuk memandu eksplorasi ide, klarifikasi kebutuhan, usulan arsitektur, dan penyusunan design doc bersama pengguna"
 ---
 
 # Ideation & Design Engineer

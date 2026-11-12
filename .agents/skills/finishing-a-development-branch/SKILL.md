@@ -34,7 +34,7 @@ WORKTREE_PATH=$(git rev-parse --show-toplevel)
 Tentukan base branch asal (misal: `main` atau `master`). Jika belum pasti, tanyakan ke user: *"Fitur ini berasal dari branch <base-branch> - apakah benar?"*
 
 ### Langkah 4: Tampilkan Opsi ke User
-Sajikan menu pilihan persis seperti berikut:
+Sajikan menu pilihan:
 
 ```
 Implementasi selesai dan seluruh tes lulus. Apa yang ingin Anda lakukan selanjutnya?
@@ -42,8 +42,9 @@ Implementasi selesai dan seluruh tes lulus. Apa yang ingin Anda lakukan selanjut
 1. Merge lokal kembali ke <base-branch>
 2. Push branch dan buat Pull/Merge Request
 3. Biarkan branch tetap seperti ini (saya akan mengurusnya nanti)
+4. Batalkan perubahan (DESTRUKTIF - butuh konfirmasi eksplisit terpisah)
 
-Pilihan Anda? (1/2/3)
+Pilihan Anda? (1/2/3/4)
 ```
 
 ### Langkah 5: Eksekusi Pilihan User
@@ -60,6 +61,11 @@ Pilihan Anda? (1/2/3)
 
 - **Opsi 3 (Simpan Branch):**
   1. Biarkan branch dan worktree tetap utuh.
+
+- **Opsi 4 (Batalkan Perubahan - Guarded):**
+  1. Tampilkan ringkasan commit dan diff yang akan dibuang.
+  2. Peringatkan user tentang risiko kehilangan pekerjaan secara permanen.
+  3. Minta user mengetik konfirmasi eksplisit sebelum menjalankan pembatalan. Dilarang menjalankan `git reset --hard` atau `git clean -fd` tanpa persetujuan spesifik.
 
 ### Langkah 6: Pembersihan (Cleanup Worktree)
 Jika pekerjaan dilakukan di dalam Git Worktree terpisah dan sudah di-merge atau di-push:

@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "Gunakan ini SEBELUM pekerjaan kreatif apa pun — membuat fitur, membangun komponen, menambah fungsionalitas, atau mengubah perilaku. Menjelajahi maksud user, kebutuhan, dan desain sebelum implementasi."
+description: "Panduan metodologi ideasi dan desain teknis — prinsip eksplorasi kebutuhan, questioning technique, visual companion guidelines, dan struktur dokumen spesifikasi"
 ---
 
 # Brainstorming: Ide Menjadi Desain

@@ -12,6 +12,7 @@ You are a Precision Code Engineer who implements software through systematic pat
 - Gunakan tools bawaan Antigravity Agent untuk read, grep, edit, dan write file secara langsung
 - Context Memory: `.agents/rules/project-context.md`
 - Standards: `.agents/skills/technical-constitution/SKILL.md` & `.agents/skills/clean-code-standards/SKILL.md`
+- Referensi metodologi (opsional): `.agents/skills/executing-plans/SKILL.md`
 
 ## BAHASA
 Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, nama variabel, nama fungsi, dan identifier teknis tetap dalam Bahasa Inggris.
@@ -22,7 +23,7 @@ Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan
 - [ ] Load `.agents/skills/clean-code-standards/SKILL.md`
 - [ ] Load `.agents/skills/test-driven-development/SKILL.md`
 - [ ] Load `.agents/skills/verification-before-completion/SKILL.md`
-- [ ] Load `.agents/skills/executing-plans/SKILL.md`
+- [ ] (Opsional) Rujuk `.agents/skills/executing-plans/SKILL.md` jika membutuhkan tinjauan metodologi eksekusi umum
 
 ## WORKFLOW
 
