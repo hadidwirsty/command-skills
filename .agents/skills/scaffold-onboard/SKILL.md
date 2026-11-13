@@ -37,5 +37,14 @@ Seluruh output percakapan — status, temuan, dan konfirmasi ke user — WAJIB m
 1. Extract exact commands for dev server, build, lint, typecheck, and test runner.
 2. Identify required environment variables (without logging secret values).
 
-### Step 4: Generate `.agents/rules/project-context.md`
-Write the full context memory file into `.agents/rules/project-context.md`.
+### Step 4: Generate or Update `.agents/rules/project-context.md`
+1. Jika `.agents/rules/project-context.md` sudah ada, periksa perbedaannya (*diff*) dan pertahankan informasi penting/catatan manual yang belum terverifikasi.
+2. Tulis atau perbarui `.agents/rules/project-context.md` (dan mirror yang terkonfigurasi).
+3. Laporkan hasil onboarding secara transparan: file Context Memory yang diperbarui, dev commands yang terdeteksi, dan kondisi working tree saat ini tanpa mengubah file lain.
+
+## CONSTRAINTS
+- **Read-Only Codebase Inspection:** Onboarding hanya membaca source code, konfigurasi, dan Git history. DILARANG memodifikasi file kode sumber aplikasi.
+- **Strict Write Boundary:** Penulisan HANYA diizinkan pada file target Context Memory (`.agents/rules/project-context.md`) dan file mirror yang memang dikonfigurasi.
+- **Preserve Existing Memory:** Jangan menimpa informasi penting pada Context Memory yang sudah ada tanpa memeriksa perbedaannya terlebih dahulu.
+- **Zero Destructive Git Operations:** DILARANG KERAS menjalankan `git restore`, `git reset`, `git clean`, atau `git checkout --`. Jangan pernah mencoba membatalkan atau membersihkan perubahan working tree.
+- **No Forced Clean Working Tree:** Kondisi *working tree clean* BUKAN acceptance criterion onboarding. Jika ada file yang berubah atau tidak terkait di working tree, biarkan utuh dan laporkan sebagai *concurrent working-tree changes*.

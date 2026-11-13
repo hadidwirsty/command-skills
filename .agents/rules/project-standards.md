@@ -26,7 +26,11 @@ Kode program, nama variabel, schema database, tipe TypeScript, rute API internal
 - **Empirical Verification:** Dilarang mengklaim fitur selesai, bug teratasi, atau tes berhasil tanpa bukti eksekusi perintah verifikasi yang nyata (linter, unit test, build check). Jika tes tidak tersedia, laporkan secara transparan.
 
 ## 3. Batasan Izin Operasional
-- **Git Safety:** Jangan jalankan `git commit` atau `git push` secara otomatis tanpa diminta atau disetujui eksplisit oleh user.
+- **Git Safety & Working Tree Protection:**
+  - Perlakukan seluruh perubahan di working tree sebagai milik pengguna atau proses lain. Dilarang membatalkan, menghapus, atau menimpa perubahan yang belum di-commit hanya demi membuat working tree bersih (`git status` bersih bukan bukti bahwa tidak terjadi kehilangan perubahan).
+  - Operasi Git destruktif (`git restore`, `git reset --hard`, `git clean`, `git checkout --`) DILARANG KERAS kecuali ada persetujuan spesifik dan terpisah dari pengguna setelah menampilkan daftar file terdampak dan konsekuensinya. Persetujuan menjalankan suatu workflow BUKAN persetujuan untuk tindakan destruktif.
+  - Jangan jalankan `git commit` atau `git push` secara otomatis tanpa diminta atau disetujui eksplisit oleh user.
+  - Jika terjadi perubahan konkuren di working tree selama tugas berlangsung, pertahankan perubahan tersebut dan laporkan kondisinya secara transparan.
 - **System Package Safety:** Jangan install package sistem-level (Node, Python, Go, Docker, Homebrew) tanpa persetujuan eksplisit.
 - **Dependency Safety:** Minta persetujuan eksplisit sebelum menambahkan library atau dependensi baru ke manifest project.
 - **Secret Protection:** Jangan menaruh atau menampilkan nilai secret (API key, password, token kredensial) di kode, log, atau laporan percakapan — hanya sebut nama variabelnya.
