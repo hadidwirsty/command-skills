@@ -17,7 +17,7 @@ Panduan ini adalah referensi operasional master untuk seluruh **41 Skills di rep
 
 ## 🏛️ 1. Arsitektur & Prinsip Zero Manual Invocation
 
-* **Single Source of Truth:** Seluruh skills bersumber dari [`/Users/hadidwirsty/Project/command-skills/.agents/skills/`](file:///Users/hadidwirsty/Project/command-skills/.agents/skills).
+* **Single Source of Truth:** Seluruh skills bersumber dari [`.agents/skills/`](../.agents/skills).
 * **Zero Manual Invocation:** Anda **TIDAK PERLU** memanggil skill pendukung (seperti TDD, Clean Code, atau Verification) secara manual. Cukup panggil alur kerja tingkat tinggi (`/scaffold-*`), maka seluruh skill terkait akan **otomatis aktif dan terkunci di balik layar**.
 * **Bahasa Percakapan:** Seluruh interaksi, status, kuis, pertanyaan klarifikasi, dan laporan disajikan dalam **Bahasa Indonesia**. Kode dan nama file tetap dalam Bahasa Inggris.
 

@@ -13,7 +13,7 @@ Repository **sumber master (Single Source of Truth)** berisi skills, custom comm
 | Antigravity Rules | `.agents/rules/*.md` | Always-on standing rules per workspace |
 | Gemini CLI commands | `.gemini/commands/scaffold/*.toml` | TOML dengan key `description` dan `prompt`; dipanggil `/scaffold:nama` |
 | Gemini CLI skills | `.gemini/skills/*/SKILL.md` | Format identik dengan Antigravity skills |
-| Version Control | Git | Dilacak di GitHub Private (`https://github.com/hadidwirsty/command-skills.git`) |
+| Version Control | Git | Dilacak di GitHub (`https://github.com/hadidwirsty/command-skills.git`) |
 
 ## Architecture
 
@@ -74,4 +74,4 @@ Tidak ada. Repository ini adalah koleksi file konfigurasi statis — tidak ada r
 
 - **Single Source of Truth:** Folder `command-skills/.agents/skills/` adalah sumber kebenaran mutlak. Direktori global sistem (`~/.gemini/config/skills/`) dihubungkan melalui symlink.
 - **Depresiasi Workflows:** Antigravity 2.0 tidak lagi menggunakan format `.agents/workflows/*.md`. Seluruh kemampuan telah diintegrasikan menjadi Skills.
-- **Git Tracking:** Repositori dilacak secara privat di GitHub dengan konfigurasi identitas personal (`hadidwirsty` / `m.hadid.2001@gmail.com`).
+- **Git Tracking:** Repositori dilacak di GitHub dengan konfigurasi identitas personal (`hadidwirsty` / `<EMAIL_ANDA>`).
