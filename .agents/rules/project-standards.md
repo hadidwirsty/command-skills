@@ -1,6 +1,6 @@
 # Project Standards
 
-Rule ini berlaku untuk workspace `command-skills`. Set aktivasinya ke **Always On** lewat panel Customization > Rules di Antigravity supaya selalu disertakan di setiap request.
+Rule ini dimuat sebagai aturan global pengguna (`user_global`) dan berlaku di semua workspace. Set aktivasinya ke **Always On** lewat panel Customization > Rules di Antigravity supaya selalu disertakan di setiap request.
 
 ## 1. Bahasa
 ### 1. Output Percakapan
@@ -17,7 +17,7 @@ Contoh penyesuaian wajib:
 - *Draft* → *Draf* / *Konsep*
 
 ### 3. Kode & Identifier Teknis
-Kode program, nama variabel, schema database, tipe TypeScript, rute API internal, path file, dan commit message tetap menggunakan **Bahasa Inggris**.
+Kode program, nama variabel, schema database, tipe TypeScript, rute API internal, path file, dan commit message tetap menggunakan **Bahasa Inggris**. Nama branch, SHA commit, log terminal, dan payload JSON tetap dalam bentuk aslinya.
 
 ## 2. Standar Integritas & Anti-AI Slop
 - **Minimal Change Principle:** Ubah hanya baris atau fungsi yang relevan dengan tugas. Dilarang melakukan refactoring massal, restrukturisasi file, atau memperbarui dependensi yang tidak diminta.

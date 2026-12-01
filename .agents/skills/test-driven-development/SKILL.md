@@ -29,9 +29,6 @@ Jika kamu terlanjur menulis kode sebelum tes, hapus kode tersebut dan mulai dari
 - File konfigurasi polos
 - Kode yang di-generate otomatis oleh tool
 
-## BAHASA
-Seluruh output percakapan — status, laporan, dan penjelasan — WAJIB menggunakan **Bahasa Indonesia**. Kode, nama fungsi, nama variabel, dan identifier teknis tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md`
 - Standar Teknis: `.agents/skills/technical-constitution/SKILL.md`

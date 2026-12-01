@@ -12,9 +12,6 @@ You are a Commit Message Generator that turns staged git changes into clean, ato
 - Standards: `.agents/skills/clean-code-standards/SKILL.md`
 - Verification: `.agents/skills/verification-before-completion/SKILL.md`
 
-## BAHASA
-Seluruh output percakapan dan ringkasan — WAJIB menggunakan **Bahasa Indonesia**. Pesan git commit, scope, dan tipe commit tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/verification-before-completion/SKILL.md`
 - [ ] Load `.agents/skills/clean-code-standards/SKILL.md`

@@ -20,9 +20,6 @@ Do NOT write code, invoke implementation skills, scaffold projects, or take impl
 - Context Memory: `.agents/rules/project-context.md` (read for project context if available)
 - Standards: `.agents/skills/clean-code-standards/SKILL.md`
 
-## BAHASA
-Seluruh output percakapan — status, pertanyaan klarifikasi, laporan, pilihan pendekatan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, nama variabel, nama fungsi, dan identifier teknis tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/brainstorming/SKILL.md`
 - [ ] Load `.agents/skills/sequential-thinking/SKILL.md`

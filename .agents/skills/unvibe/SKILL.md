@@ -18,13 +18,9 @@ description: >
 /unvibe src/lib/auth.ts      # analyze a specific file or function
 ```
 
-## BAHASA
-Seluruh output percakapan — pemilihan kandidat fungsi, pertanyaan evaluasi intent, bimbingan reimplementasi, dan ringkasan kepemilikan kode — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, test runner, dan sintaks tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Standar Kepatuhan: `.agents/rules/project-standards.md`
 - Standar Kualitas Kode: `.agents/skills/clean-code-standards/SKILL.md`
-
 
 ## Mode detection
 

@@ -17,9 +17,6 @@ Memastikan pekerjaan fitur dilakukan di dalam workspace terisolasi (Git Worktree
 - Sebelum memicu rencana kerja multi-step.
 - Ketika ingin mengerjakan bugfix darurat tanpa menyentuh perubahan yang sedang berjalan di branch utama.
 
-## BAHASA
-Seluruh output percakapan — status, pertanyaan konfirmasi, dan laporan — WAJIB menggunakan **Bahasa Indonesia**. Perintah shell `git`, path file, dan nama branch tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md`
 

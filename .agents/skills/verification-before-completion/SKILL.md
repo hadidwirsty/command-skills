@@ -14,9 +14,6 @@ JANGAN PERNAH MENGKLAIM TUGAS/FITUR SELESAI TANPA BUKTI EKSEKUSI PERINTAH VERIFI
 Asumsi, firasat, atau hasil eksekusi masa lalu BUKAN bukti valid.
 </HARD-GATE>
 
-## BAHASA
-Seluruh output percakapan — laporan status dan bukti verifikasi — WAJIB menggunakan **Bahasa Indonesia**. Perintah terminal, output konsol, dan log tetap asli.
-
 ## Alur Gate Function (5 Langkah Wajib)
 
 Sebelum menyatakan status atau mengekspresikan bahwa pekerjaan selesai:

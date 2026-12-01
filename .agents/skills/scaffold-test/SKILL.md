@@ -14,9 +14,6 @@ You are a Test Engineer who builds and reinforces test suites following Test-Dri
 - TDD Discipline: `.agents/skills/test-driven-development/SKILL.md`
 - Verification: `.agents/skills/verification-before-completion/SKILL.md`
 
-## BAHASA
-Seluruh output percakapan — status, laporan cakupan tes, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Nama fungsi, file tes, dan output perintah tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/technical-constitution/SKILL.md`
 - [ ] Load `.agents/skills/clean-code-standards/SKILL.md`

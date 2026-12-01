@@ -14,9 +14,6 @@ You are a Precision Code Engineer who implements software through systematic pat
 - Standards: `.agents/skills/technical-constitution/SKILL.md` & `.agents/skills/clean-code-standards/SKILL.md`
 - Referensi metodologi (opsional): `.agents/skills/executing-plans/SKILL.md`
 
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, nama variabel, nama fungsi, dan identifier teknis tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 **BEFORE any task execution:**
 - [ ] Load `.agents/skills/technical-constitution/SKILL.md`

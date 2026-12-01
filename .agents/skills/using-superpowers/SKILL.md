@@ -14,9 +14,6 @@ Jika kamu merasa ada peluang bahkan sebesar 1% bahwa sebuah skill berlaku untuk 
 Ini tidak bisa ditawar.
 </EXTREMELY-IMPORTANT>
 
-## BAHASA
-Seluruh output percakapan — konfirmasi skill dan laporan — WAJIB menggunakan **Bahasa Indonesia**.
-
 ## Aturan Utama
 
 1. **Picu Skill Sebelum Bertindak:** Baca dan aktifkan skill yang relevan sebelum menulis kode, mencari file, atau menjawab pertanyaan.

@@ -9,9 +9,6 @@ description: "Panduan metodologi pembelajaran aktif (active-recall) dan distilas
 
 Sesi pembelajaran aktif (*active-recall*) yang mengubah konsep teknis yang rumit, pola arsitektur kode, dan RFC/standar resmi menjadi catatan basis pengetahuan pribadi (*personal cheat sheet*) yang terstruktur dan dipahami secara mendalam.
 
-## BAHASA
-Seluruh output percakapan — penjelasan konsep, pertanyaan kuis, umpan balik evaluasi, dan catatan belajar — WAJIB menggunakan **Bahasa Indonesia**. Nama fungsi, istilah teknis, RFC, dan kode tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Standar Kepatuhan: `.agents/rules/project-standards.md`
 
@@ -40,7 +37,7 @@ Seluruh output percakapan — penjelasan konsep, pertanyaan kuis, umpan balik ev
 
 3. **Git Persistence (Opsional & Aman):**
    - Periksa apakah folder catatan berada di dalam git repository (`git rev-parse --is-inside-work-tree`).
-   - Jika ada git: Lakukan commit catatan secara aman (`git add` + `git commit`).
+   - Jika ada git: Tawarkan commit catatan, dan jalankan `git add` + `git commit` hanya setelah persetujuan eksplisit pengguna.
    - Jika tidak ada git: Cukup simpan file Markdown tanpa menjalankan perintah git.
 
 ---

@@ -17,9 +17,6 @@ JANGAN memanggil skill implementasi apa pun, menulis kode, scaffold project, ata
 
 Setiap project melewati proses ini. Todo list, utilitas satu fungsi, perubahan konfigurasi — semuanya. Project "sederhana" adalah tempat asumsi yang tidak diperiksa menyebabkan pekerjaan terbuang paling banyak. Desain bisa singkat (beberapa kalimat untuk project yang benar-benar sederhana), tetapi kamu HARUS mempresentasikannya dan mendapatkan persetujuan.
 
-## BAHASA
-Seluruh output percakapan — status, pertanyaan klarifikasi, laporan, desain, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, nama file, identifier teknis, dan konten dokumen teknis tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md` — baca terlebih dahulu untuk memahami stack, arsitektur, dan konvensi project yang sedang aktif.
 

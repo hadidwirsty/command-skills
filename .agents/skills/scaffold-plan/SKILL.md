@@ -17,9 +17,6 @@ Project: Software implementation planning from requirements/PRDs/bugs
 Current state: User provides specifications; you decompose into executable tasks
 Goal: Generate `docs/plans/YYYY-MM-DD-<feature>-<sequence>.md` with self-contained tasks an AI agent can execute without confusion. Sequence is unique increment number, starts from 1, continue from the highest counter document in `docs/plans` with the same name.
 
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, nama variabel, nama fungsi, dan identifier teknis tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/technical-constitution/SKILL.md`
 - [ ] Load `.agents/skills/clean-code-standards/SKILL.md`

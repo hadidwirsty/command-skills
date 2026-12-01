@@ -11,9 +11,6 @@ Muat rencana kerja (*plan*), tinjau secara kritis, eksekusi setiap tugas dalam b
 
 **Prinsip Utama:** Eksekusi yang presisi, verifikasi per tugas, dan transparansi progres.
 
-## BAHASA
-Seluruh output percakapan — status batch, laporan, dan checkpoint — WAJIB menggunakan **Bahasa Indonesia**. Perintah terminal, path file, dan kode tetap asli.
-
 ## CONTEXT
 - Standar Eksekusi: `.agents/skills/technical-constitution/SKILL.md`
 - Standar Kualitas Kode: `.agents/skills/clean-code-standards/SKILL.md`

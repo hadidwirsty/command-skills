@@ -15,9 +15,6 @@ Your sole output is `.agents/rules/project-context.md` — a comprehensive, auth
 - Principles: `.agents/skills/using-superpowers/SKILL.md`
 - Discovery: `.agents/skills/knowledge-searching/SKILL.md`
 
-## BAHASA
-Seluruh output percakapan — status, temuan, dan konfirmasi ke user — WAJIB menggunakan **Bahasa Indonesia**. Dokumen teknis, path file, dan perintah dev tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/technical-constitution/SKILL.md`
 - [ ] Load `.agents/skills/using-superpowers/SKILL.md`

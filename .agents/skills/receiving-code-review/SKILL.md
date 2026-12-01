@@ -11,9 +11,6 @@ Code review membutuhkan evaluasi teknis yang obyektif, bukan basa-basi sosial at
 
 **Prinsip Utama:** *Verify before implementing. Ask before assuming. Technical correctness over social comfort.* (Verifikasi sebelum mengimplementasikan. Tanyakan sebelum berasumsi. Kebenaran teknis di atas kenyamanan sosial).
 
-## BAHASA
-Seluruh output percakapan — penjelas teknis dan pertanyaan klarifikasi — WAJIB menggunakan **Bahasa Indonesia**. Kode dan istilah teknis tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md`
 

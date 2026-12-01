@@ -9,9 +9,6 @@ description: Gunakan saat implementasi fitur selesai, semua pengujian berhasil, 
 
 **Prinsip Utama:** Verifikasi tes ──→ Deteksi environment ──→ Tampilkan opsi ──→ Eksekusi pilihan ──→ Bersihkan (Cleanup).
 
-## BAHASA
-Seluruh output percakapan — status, pilihan menu, dan pertanyaan ke user — WAJIB menggunakan **Bahasa Indonesia**. Perintah git, nama branch, dan output konsol tetap asli.
-
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md`
 - Standar Kepatuhan: `.agents/rules/project-standards.md`

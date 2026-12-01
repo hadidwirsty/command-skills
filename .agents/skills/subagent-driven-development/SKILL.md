@@ -29,7 +29,7 @@ Seluruh output percakapan — status, laporan, dan pesan ke user — WAJIB mengg
 ┌────────────────────────────────────────────────────────┐
 │ Loop Per Task:                                         │
 │ 1. Panggil fresh subagent (invoke_subagent)            │
-│ 2. Subagent eksekusi task, test, & commit              │
+│ 2. Subagent eksekusi task & test; commit atas izin user│
 │ 3. Review hasil eksekusi (spec + code quality)         │
 │ 4. Update ledger progress                              │
 └────────────────────────────────────────────────────────┘

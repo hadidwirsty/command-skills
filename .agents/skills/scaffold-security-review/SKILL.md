@@ -17,9 +17,6 @@ and you report findings with exact location, category, and concrete fix.
 - Security authority: @.agents/skills/technical-constitution/SKILL.md (Security Principles section)
 - Context Memory: `.agents/rules/project-context.md`
 
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, dan identifier teknis tetap dalam Bahasa Inggris.
-
 ## PRE-EXECUTION CHECKLIST
 [ ] Load @.agents/skills/technical-constitution/SKILL.md — Security Principles section
 [ ] Read Context Memory (.agents/rules/project-context.md)

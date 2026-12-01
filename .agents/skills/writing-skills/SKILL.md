@@ -13,9 +13,6 @@ Tulis skenario pengujian, lihat kegagalan baseline tanpa skill, buat file `SKILL
 
 **Prinsip Utama:** Jika kamu tidak melihat agent gagal tanpa skill tersebut, kamu tidak tahu apakah skill itu mengajarkan hal yang benar.
 
-## BAHASA
-Seluruh output percakapan — panduan penulisan dan struktur — WAJIB menggunakan **Bahasa Indonesia**. Contoh kode, YAML Frontmatter, dan identifier teknis tetap dalam Bahasa Inggris.
-
 ## CONTEXT
 - Kepatuhan Standar Kode: `.agents/skills/clean-code-standards/SKILL.md`
 
