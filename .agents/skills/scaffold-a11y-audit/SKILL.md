@@ -14,14 +14,12 @@ Svelte, Angular, or plain HTML) — reporting concrete violations with the
 element, the criterion violated, and the exact fix.
 
 ## CONTEXT
-- Accessibility baseline: @.agents/skills/clean-code-standards/SKILL.md (Section 5 — Frontend Engineering Practices)
+- Accessibility baseline: @.agents/skills/clean-code-standards/references/frontend-practices.md
 - Context Memory: `.agents/rules/project-context.md`
-
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, dan identifier teknis tetap dalam Bahasa Inggris.
 
 ## PRE-EXECUTION CHECKLIST
 [ ] Load @.agents/skills/clean-code-standards/SKILL.md
+[ ] Load @.agents/skills/clean-code-standards/references/frontend-practices.md
 [ ] Read Context Memory (.agents/rules/project-context.md)
 
 ## INPUT
