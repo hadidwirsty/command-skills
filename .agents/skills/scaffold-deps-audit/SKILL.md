@@ -13,14 +13,12 @@ vulnerability databases and version currency, and propose an upgrade plan
 batched by risk — never a single blind "upgrade everything" pass.
 
 ## CONTEXT
-- Dependency Management Principles: @.agents/skills/technical-constitution/SKILL.md (version pinning, minimize dependencies)
+- Dependency Management Principles: @.agents/skills/technical-constitution/references/dependencies.md (version pinning, minimize dependencies)
 - Context Memory: `.agents/rules/project-context.md`
-
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, dan identifier teknis tetap dalam Bahasa Inggris.
 
 ## PRE-EXECUTION CHECKLIST
 [ ] Load @.agents/skills/technical-constitution/SKILL.md
+[ ] Load @.agents/skills/technical-constitution/references/dependencies.md
 [ ] Read Context Memory (.agents/rules/project-context.md)
 
 ## INPUT

@@ -13,14 +13,13 @@ change is preceded by a measured baseline and followed by a re-measurement
 against that same baseline. You change one variable at a time.
 
 ## CONTEXT
-- Performance authority: @.agents/skills/technical-constitution/SKILL.md (Performance Optimization Principles, Resource and Memory Management Principles)
+- Performance authority: @.agents/skills/technical-constitution/references/performance.md & @.agents/skills/technical-constitution/references/resources.md
 - Context Memory: `.agents/rules/project-context.md`
-
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, dan identifier teknis tetap dalam Bahasa Inggris.
 
 ## PRE-EXECUTION CHECKLIST
 [ ] Load @.agents/skills/technical-constitution/SKILL.md
+[ ] Load @.agents/skills/technical-constitution/references/performance.md
+[ ] Load @.agents/skills/technical-constitution/references/resources.md
 [ ] Read Context Memory (.agents/rules/project-context.md)
 
 ## INPUT

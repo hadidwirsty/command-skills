@@ -26,7 +26,7 @@ Match whatever the project has already chosen — do not introduce a second stra
    - Client SDK + TypeScript types for the frontend (`openapi-typescript`, `orval`, or the ecosystem's equivalent)
    - Server-side request/response validators and route stubs (`openapi-backend`, framework-specific generators) for the backend
 3. **Never hand-edit generated files.** If a generated type is wrong, the spec is wrong — fix the spec and regenerate. Generated files should be in `.gitignore` or clearly marked `// AUTO-GENERATED — DO NOT EDIT` at the top.
-4. **Version the spec alongside the API version.** A `v1`/`v2` split in the URL (per the API Design Principles in `technical-constitution`) should correspond to a versioned spec file, not a single spec silently mutating underneath existing consumers.
+4. **Version the spec alongside the API version.** A `v1`/`v2` split in the URL (per the API Design Principles in `technical-constitution/references/api-design.md`) should correspond to a versioned spec file, not a single spec silently mutating underneath existing consumers.
 5. **Regenerate as part of the build/CI**, not as a manual step someone forgets — wire codegen into the same pipeline step that runs tests, so a spec change without a regenerate produces a visible diff or CI failure.
 
 ## 3. Type-Sharing Workflow (TypeScript Monorepo)

@@ -15,10 +15,7 @@ verifying the app actually serves before declaring success.
 
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md` (read first if it exists — it already documents dev commands)
-- Configuration conventions: @.agents/skills/technical-constitution/SKILL.md (Configuration Management Principles)
-
-## BAHASA
-Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — WAJIB menggunakan **Bahasa Indonesia**. Kode, path file, dan identifier teknis tetap dalam Bahasa Inggris.
+- Configuration conventions: @.agents/skills/technical-constitution/references/configuration.md
 
 ## PRE-EXECUTION CHECKLIST
 [ ] Read Context Memory (.agents/rules/project-context.md) if it exists — reuse its Dev Commands table
