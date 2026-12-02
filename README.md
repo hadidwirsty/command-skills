@@ -1,8 +1,32 @@
-# 🚀 Command Skills — Panduan Lengkap Skills & Workflows Global
+# 🚀 Command Skills — Panduan Lengkap Skills Global Antigravity
 
-Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (33 Skills di workspace / 35 Skills Global) yang terpasang secara global di **Antigravity IDE & CLI**. Seluruh 11 alur kerja aktif telah dimigrasikan menjadi **Antigravity 2.0 Modern Skills** dengan dukungan first-class slash commands (`/scaffold-*`).
+Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (**33 Skills** di repositori: **22 Foundation + 11 Scaffold**, plus 2 skill global olahraga = **35 Skills Global**) serta aturan *always-on* yang terpasang di **Antigravity IDE & CLI**. Seluruh alur kerja dikemas sebagai **Antigravity 2.0 Modern Skills** dengan dukungan first-class slash commands (`/<nama-skill>`) dan arsitektur **core + `references/`** agar dimuat bertahap dan hemat token.
 
 > 📖 **Panduan Operasional Lengkap:** Lihat [**`docs/TUTORIAL-PENGGUNAAN-SKILLS.md`**](docs/TUTORIAL-PENGGUNAAN-SKILLS.md) untuk tutorial mendalam, contoh prompt nyata, dan pemetaan seluruh skill.
+
+---
+
+## 🗂️ Struktur Repositori & Arsitektur
+
+```text
+command-skills/
+├── .agents/
+│   ├── rules/
+│   │   ├── project-standards.md  → Aturan global always-on (bahasa, Git safety, minimal change)
+│   │   └── project-context.md    → Context Memory repositori
+│   └── skills/                   → 33 Skills (22 Foundation + 11 Scaffold)
+│       ├── clean-code-standards/ → Core + 11 references/ (per ekosistem, frontend, INP, a11y)
+│       ├── technical-constitution/ → Core + 8 references/ (konkurensi, API, config, perf, dll.)
+│       ├── fullstack-mentor/     → Core + 6 references/ (roadmap M1–M8, Go, passkey & XSS)
+│       ├── debugging-protocol/   → Core + 1 reference (root-cause-tracing) + 1 template
+│       └── ...                   → Skill lainnya
+├── docs/
+│   └── TUTORIAL-PENGGUNAAN-SKILLS.md
+└── README.md
+```
+
+- **Core + `references/`:** Skill besar dipisah menjadi `SKILL.md` inti yang ringkas dan berkas di `references/` yang hanya dibaca saat relevan dengan tugas.
+- **Aturan Global Terpusat:** Kebijakan bahasa, perlindungan Git (*no auto-commit/push*, larangan operasi destruktif), dan *minimal change* dikelola di satu tempat: [`.agents/rules/project-standards.md`](.agents/rules/project-standards.md).
 
 ---
 
@@ -10,7 +34,7 @@ Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (33 Sk
 
 Setiap pengembangan fitur atau proyek baru mengikuti alur 5 tahap terstruktur dengan penegakan disiplin skill otomatis:
 
-```
+```text
 [1. BRAINSTORMING]       ➜  /scaffold-brainstorm  (Ide ➔ Docs Spesifikasi di docs/specs/*.md)
         ↓
 [2. PLANNING]           ➜  /scaffold-plan        (Spesifikasi ➔ Tugas Bite-sized di docs/plans/*.md)
@@ -24,11 +48,11 @@ Setiap pengembangan fitur atau proyek baru mengikuti alur 5 tahap terstruktur de
 
 ---
 
-## 📑 Daftar Perintah Workflows Global (11 Workflows)
+## 📑 Daftar Perintah Alur Kerja (`scaffold-*`, 11 Skills)
 
-Semua workflow dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau terminal CLI:
+Semua perintah dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau terminal CLI:
 
-| Perintah Workflow | Deskripsi Singkat | Kapan Digunakan |
+| Perintah | Deskripsi Singkat | Kapan Digunakan |
 |---|---|---|
 | **`/scaffold-onboard`** | Analisis project baru & buat Context Memory (`.agents/rules/project-context.md`). | Dijalankan **1x di awal** saat membuka proyek baru. |
 | **`/scaffold-brainstorm`** | Eksplorasi ide, klarifikasi kebutuhan, dan buat dokumen desain. | **Sebelum pekerjaan kreatif apa pun** (fitur/komponen baru). |
@@ -44,9 +68,9 @@ Semua workflow dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau ter
 
 ---
 
-## 🛠️ Panduan Skills Global (24 Skills)
+## 🛠️ Panduan Foundation & Global Skills (24 Skills)
 
-Skills terbagi menjadi 3 kategori utama:
+Terdiri dari **22 Foundation Skills** di repositori ini ditambah **2 Global-Only Skills** (analisis olahraga di `~/.gemini/config/skills/`):
 
 ### A. Process & Discipline Skills (Aturan Kedisiplinan AI)
 
@@ -57,7 +81,7 @@ Skills terbagi menjadi 3 kategori utama:
 3. **`verification-before-completion`**
    - *Fungsi:* Melarang AI berkata "sukses/selesai" tanpa menyertakan **bukti eksekusi perintah terminal** (build exit 0, test pass).
 4. **`finishing-a-development-branch`**
-   - *Fungsi:* Memandu 6 langkah penutupan branch (verifikasi tes ➔ opsi menu merge/PR ➔ cleanup).
+   - *Fungsi:* Memandu langkah penutupan branch (verifikasi tes ➔ opsi menu merge/PR ➔ cleanup).
 5. **`subagent-driven-development`**
    - *Fungsi:* Memicu sub-agent terisolasi per tugas via Antigravity Native Subagent Engine (`invoke_subagent`).
 6. **`requesting-code-review`**
@@ -65,44 +89,44 @@ Skills terbagi menjadi 3 kategori utama:
 7. **`receiving-code-review`**
    - *Fungsi:* Panduan merespon masukan code review secara obyektif (tanpa basa-basi emosional).
 8. **`writing-skills`**
-    - *Fungsi:* Panduan membuat skill baru berstandar tinggi dengan TDD dokumentasi & SDO.
+   - *Fungsi:* Panduan membuat skill baru berstandar tinggi dengan TDD dokumentasi & SDO.
 9. **`executing-plans`**
-    - *Fungsi:* Pedoman mengeksekusi rencana implementasi dalam batch terkontrol.
+   - *Fungsi:* Pedoman mengeksekusi rencana implementasi dalam batch terkontrol.
 10. **`using-superpowers`**
-    - *Fungsi:* Aturan utama memicu skill yang relevan sebelum melakukan respon/tindakan apapun.
+    - *Fungsi:* Aturan utama memicu skill yang relevan sebelum melakukan respon/tindakan apa pun.
 
 ### B. Learning & Code Ownership Skills (Edukatif & Anti Vibe-Coding)
 
 11. **`study`**
-    - *Fungsi:* Sesi belajar aktif (active-recall), tanya jawab kuis (maks 5 soal), validasi jawaban, dan distilasi cheat sheet Markdown terstruktur.
+    - *Fungsi:* Sesi belajar aktif (*active-recall*), tanya jawab kuis (maks 5 soal), validasi jawaban, dan distilasi cheat sheet Markdown terstruktur.
 12. **`unvibe`**
     - *Fungsi:* Mengambil alih kepemilikan kode AI (*code ownership*), latihan reimplementasi fungsi LeetCode-style di `.unvibe/`, dan pencatatan pemahaman.
 13. **`fullstack-mentor`**
-    - *Fungsi:* Pendamping belajar Backend/Full-Stack (Go, Node/TS, Python) dengan active-recall, latihan bertingkat, dan anti vibe-coding.
+    - *Fungsi:* Pendamping belajar Backend/Full-Stack (Go, Node/TS, Python) dengan *active-recall*, latihan bertingkat, anti vibe-coding, dan **6 `references/`** (`roadmap.md` M1–M8, `stack-go.md`, serta panduan passkey & sanitasi XSS untuk M4).
 
 ### C. Technical & Architecture Skills (Standar Koding & Domain)
 
 14. **`clean-code-standards`**
-    - *Fungsi:* Standar koding universal (TS/React, Vue, Python, Go, Java) untuk import ordering, naming convention, dan struktur internal file.
+    - *Fungsi:* Standar koding universal (TS/React, Vue, Python, Go, Java) dengan arsitektur **core + 11 `references/`** (urutan import, struktur komponen/handler, praktik frontend/a11y, optimasi INP/long tasks, dan pengumuman error aksesibel).
 15. **`technical-constitution`**
-    - *Fungsi:* Konstitusi teknis tertinggi project untuk arsitektur, ketahanan error, dan TDD.
+    - *Fungsi:* Konstitusi teknis proyek untuk arsitektur, ketahanan error, testing, keamanan, dan anti-AI slop dengan **core + 8 `references/`** (konkurensi, manajemen resource, desain API, konfigurasi, performa, serialisasi, logging, dan dependensi).
 16. **`database-design`**
-    - *Fungsi:* Konvensi migrasi DB, strategi indeks, dan pola expand-contract schema.
+    - *Fungsi:* Konvensi migrasi DB, strategi indeks, dan pola *expand-contract schema*.
 17. **`api-contract-sync`**
     - *Fungsi:* Menjaga sinkronisasi tipe API frontend & backend berbasis OpenAPI / JSON Schema.
 18. **`frontend-design`**
     - *Fungsi:* Pengarah estetika UI modern (typography, warna, mikro-animasi) tanpa placeholder.
 19. **`knowledge-searching`**
-    - *Fungsi:* Pencarian dokumentasi & contoh kode untuk pustaka/framework luar.
+    - *Fungsi:* Pencarian dokumentasi & contoh kode resmi untuk pustaka/framework luar.
 20. **`debugging-protocol`**
-    - *Fungsi:* Protokol pelacakan bug sistematis berbasis hipotesis empiris.
+    - *Fungsi:* Protokol pelacakan bug sistematis berbasis hipotesis empiris, dilengkapi `references/root-cause-tracing.md` untuk melacak akar masalah lintas layer.
 21. **`opensource-readme-generator`**
-    - *Fungsi:* Template penulisan README.md kelas dunia untuk repositori open-source.
+    - *Fungsi:* Template penulisan `README.md` untuk repositori open-source.
 22. **`sequential-thinking`**
-    - *Fungsi:* Penalaran reflektif bertahap untuk pemecahan masalah yang sangat rumit.
-23. **`running-coach-analysis`**
+    - *Fungsi:* Penalaran reflektif bertahap untuk pemecahan masalah kompleks.
+23. **`running-coach-analysis`** *(global-only di `~/.gemini/config/skills/`)*
     - *Fungsi:* Analisis coaching lari profesional berbasis data Intervals.icu MCP.
-24. **`training-load-analysis`**
+24. **`training-load-analysis`** *(global-only di `~/.gemini/config/skills/`)*
     - *Fungsi:* Interpretasi beban latihan atlet (CTL, ATL, TSB, Ramp Rate).
 
 ---
@@ -113,7 +137,7 @@ Skills terbagi menjadi 3 kategori utama:
 ```text
 /study cgnat
 ```
-*AI menjelaskan teori CGNAT berdasarkan RFC resmi, menguji pemahaman Anda dengan 3-5 kuis active-recall, dan menyimpan catatan cheat sheet rapi ke folder catatan Anda.*
+*AI menjelaskan teori CGNAT berdasarkan RFC resmi, menguji pemahaman Anda dengan 3–5 kuis active-recall, dan menyimpan catatan cheat sheet rapi ke folder catatan Anda.*
 
 ### Skenario 2: Menguasai Kode Buatan AI (`/unvibe`)
 ```text
@@ -121,7 +145,13 @@ Skills terbagi menjadi 3 kategori utama:
 ```
 *AI memeriksa git diff terakhir, memilih fungsi yang paling kompleks, meminta Anda menjelaskan logikanya, lalu menyiapkan latihan LeetCode-style di folder `.unvibe/` agar Anda mengimplementasikan ulang fungsi tersebut.*
 
-### Skenario 3: Membangun Fitur Baru Dari Nol
+### Skenario 3: Belajar Backend/Full-Stack Terpandu (`/fullstack-mentor`)
+```text
+/fullstack-mentor go M2
+```
+*Mentor membuka sesi dengan 2–3 pertanyaan prediksi desain, memberikan konsep ringkas berbasis dokumentasi resmi, memandu latihan bertingkat, lalu menguji pemahaman lewat teach-back dan active recall.*
+
+### Skenario 4: Membangun Fitur Baru Dari Nol
 ```text
 1. /scaffold-brainstorm <ide fitur>   ➔ Diskusikan konsep & buat dokumen spesifikasi desain
 2. /scaffold-plan                    ➔ Uraikan desain menjadi tugas teknis bite-sized (TDD)
@@ -138,4 +168,12 @@ Seluruh skill di repositori ini terhubung ke direktori global sistem via **Symli
 - **Antigravity IDE & CLI:** `~/.gemini/config/skills/`
 - **Global Fallback:** `~/.agents/skills/`
 
-Setiap kali Anda mengubah file di repositori ini, seluruh tools AI di sistem Anda akan secara otomatis menggunakan versi terbaru tanpa perlu copy-paste!
+Aturan global *always-on* (`.agents/rules/project-standards.md`) juga dihubungkan lewat symlink ke `~/.gemini/GEMINI.md` dan `~/.gemini/config/rules/project-standards.md`.
+
+---
+
+## 📜 Atribusi Referensi Pihak Ketiga
+
+Sebagian berkas di folder `references/` diadaptasi secara selektif (hanya Markdown, tanpa skrip) dengan catatan atribusi sumber, commit, dan lisensi di tiap berkas:
+- **`GoogleChrome/modern-web-guidance`** (`Apache-2.0`): referensi passkey, sanitasi HTML, Trusted Types, performa INP/long tasks, dan pengumuman error aksesibel.
+- **`obra/superpowers`** (`MIT`): `root-cause-tracing.md` pada `debugging-protocol/references/`.
