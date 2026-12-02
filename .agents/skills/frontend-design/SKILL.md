@@ -43,4 +43,5 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 Remember: Claude is capable of extraordinary creative work. Don't hold back, show what can truly be created when thinking outside the box and committing fully to a distinctive vision.
 
 ## References
-Saat menulis atau menyunting copy UI, headline, CTA, atau teks landing page, baca `references/copywriting-antislop.md` (di samping file `SKILL.md` ini) sebelum menyusun teks.
+- Saat merancang antarmuka, landing page, atau layar app/dashboard, baca `references/ui-antislop.md` (di samping file `SKILL.md` ini) untuk menghindari pola UI generik AI.
+- Saat menulis atau menyunting copy UI, headline, CTA, atau teks landing page, baca `references/copywriting-antislop.md` (di samping file `SKILL.md` ini) sebelum menyusun teks.
