@@ -20,7 +20,7 @@ Urutan disarankan, boleh melompat. Tiap modul: hasil belajar, latihan mini, ruju
 ## M4. Autentikasi dan otorisasi
 - Hasil: penyimpanan password, sesi vs token, dasar OAuth2/OIDC, RBAC, CORS dan CSRF.
 - Latihan: login, endpoint terproteksi, dan satu aturan peran.
-- Rujukan lokal: scaffold-security-review (alur tinjauan); belum ada referensi auth; verifikasi dari OWASP Cheat Sheet Series.
+- Rujukan lokal: scaffold-security-review (alur tinjauan); references/passkey-registration.md, references/passkey-authentication.md, references/sanitize-untrusted-html.md, references/trusted-types.md; verifikasi sesi/RBAC/CSRF dari OWASP Cheat Sheet Series.
 
 ## M5. Keandalan dan konkurensi
 - Hasil: timeout, pembatalan, retry, pool koneksi, graceful shutdown.

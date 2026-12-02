@@ -59,3 +59,6 @@ Synthesize the findings into a **Root Cause Analysis**.
 *   **Isolate Variables**: Change one thing at a time.
 *   **Validate Assumptions**: Verify configuration and versions first (e.g., "Task 1: Validate Current Schema").
 *   **Preserve Evidence**: Keep the specific trace IDs, log timestamps, or reproduction scripts.
+
+## References
+Untuk bug yang gejalanya muncul jauh dari sumber aslinya (lintas layer handler → service → database), baca `references/root-cause-tracing.md` (di samping file `SKILL.md` ini) sebelum merumuskan hipotesis.
