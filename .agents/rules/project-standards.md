@@ -35,10 +35,18 @@ Kode program, nama variabel, schema database, tipe TypeScript, rute API internal
 ## 4. Context Memory
 Context lengkap project (tech stack, arsitektur, dev commands) disimpan di `.agents/rules/project-context.md`. Jalankan `/scaffold-onboard` sekali di awal untuk generate/perbarui file ini.
 
-## 5. Skills & Slash Commands yang Tersedia
+## 5. Pemicu Skill Otomatis (Wajib Dibaca Sesuai Tugas)
+Jangan baca untuk pertanyaan ringan/baca-saja; WAJIB baca `SKILL.md` (di `~/.gemini/config/skills/<nama>/SKILL.md` atau `.agents/skills/<nama>/SKILL.md`) beserta `references/` yang relevan begitu kondisi berikut terpenuhi:
+- **Menulis/mengubah kode produksi** → `clean-code-standards`
+- **Menyentuh arsitektur, API, DB, config, error handling, atau keamanan** → `technical-constitution`
+- **Menambah fitur atau memperbaiki bug berlogika** → `test-driven-development` (sebelum menulis kode produksi)
+- **Merancang/merombak tampilan visual UI, landing page, dashboard, atau copy UI** → `frontend-design`
+- **Sebelum mengklaim tugas selesai atau tes lulus** → `verification-before-completion`
+
+## 6. Skills & Slash Commands yang Tersedia
 Ketik `/` di Agent chat untuk lihat daftar lengkap. Yang sering dipakai: `/scaffold-plan`, `/scaffold-execute`, `/scaffold-review`, `/scaffold-commit`, `/scaffold-debug`.
 
-## 6. Hirarki Aturan & Referensi
+## 7. Hirarki Aturan & Referensi
 1. **Antigravity System & Safety Instructions:** Batasan platform, izin akses, sandbox, dan proteksi kredensial.
 2. **Instruksi Langsung User & Rule Global (`user_global`):** Menentukan arah tugas dan kebijakan pengguna.
 3. **Project Standards (`.agents/rules/project-standards.md`):** Standar operasional workspace dan batas keselamatan eksekusi.
