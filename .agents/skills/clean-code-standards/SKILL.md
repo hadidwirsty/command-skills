@@ -22,6 +22,7 @@ Semua file referensi ada di folder `references/` yang berada di samping file `SK
 | Menangani state/data fetching/form/a11y/UI frontend (Section 5) | `references/frontend-practices.md` |
 | Mengoptimasi responsivitas/INP/long tasks frontend | `references/identify-inp-causes.md`, `references/break-up-long-tasks.md` |
 | Menangani pengumuman error aksesibel (live region/form a11y) | `references/accessible-error-announcement.md` |
+| Membangun atau memperbaiki layout responsif/mobile (breakpoint, overflow, tap target, navigasi mobile) | `references/mobile-layout.md` |
 
 ## 1. Import Ordering (Strict Hierarchy & Alphabetical)
 

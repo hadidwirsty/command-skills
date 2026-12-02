@@ -15,7 +15,7 @@ command-skills/
 │   │   ├── project-standards.md  → Aturan global always-on (bahasa, Git safety, minimal change)
 │   │   └── project-context.md    → Context Memory repositori
 │   └── skills/                   → 33 Skills (22 Foundation + 11 Scaffold)
-│       ├── clean-code-standards/ → Core + 11 references/ (per ekosistem, frontend, INP, a11y)
+│       ├── clean-code-standards/ → Core + 12 references/ (per ekosistem, frontend, mobile, INP, a11y)
 │       ├── technical-constitution/ → Core + 8 references/ (konkurensi, API, config, perf, dll.)
 │       ├── fullstack-mentor/     → Core + 6 references/ (roadmap M1–M8, Go, passkey & XSS)
 │       ├── debugging-protocol/   → Core + 1 reference (root-cause-tracing) + 1 template
@@ -107,7 +107,7 @@ Terdiri dari **22 Foundation Skills** di repositori ini ditambah **2 Global-Only
 ### C. Technical & Architecture Skills (Standar Koding & Domain)
 
 14. **`clean-code-standards`**
-    - *Fungsi:* Standar koding universal (TS/React, Vue, Python, Go, Java) dengan arsitektur **core + 11 `references/`** (urutan import, struktur komponen/handler, praktik frontend/a11y, optimasi INP/long tasks, dan pengumuman error aksesibel).
+    - *Fungsi:* Standar koding universal (TS/React, Vue, Python, Go, Java) dengan arsitektur **core + 12 `references/`** (urutan import, struktur komponen/handler, praktik frontend/a11y, layout mobile, optimasi INP/long tasks, dan pengumuman error aksesibel).
 15. **`technical-constitution`**
     - *Fungsi:* Konstitusi teknis proyek untuk arsitektur, ketahanan error, testing, keamanan, dan anti-AI slop dengan **core + 8 `references/`** (konkurensi, manajemen resource, desain API, konfigurasi, performa, serialisasi, logging, dan dependensi).
 16. **`database-design`**
@@ -115,7 +115,7 @@ Terdiri dari **22 Foundation Skills** di repositori ini ditambah **2 Global-Only
 17. **`api-contract-sync`**
     - *Fungsi:* Menjaga sinkronisasi tipe API frontend & backend berbasis OpenAPI / JSON Schema.
 18. **`frontend-design`**
-    - *Fungsi:* Pengarah estetika UI modern (typography, warna, mikro-animasi) tanpa placeholder.
+    - *Fungsi:* Pengarah estetika UI modern (typography, warna, mikro-animasi) tanpa placeholder, dilengkapi `references/copywriting-antislop.md`.
 19. **`knowledge-searching`**
     - *Fungsi:* Pencarian dokumentasi & contoh kode resmi untuk pustaka/framework luar.
 20. **`debugging-protocol`**
@@ -177,4 +177,5 @@ Aturan global *always-on* (`.agents/rules/project-standards.md`) juga dihubungka
 Sebagian berkas di folder `references/` diadaptasi secara selektif (hanya Markdown, tanpa skrip) dengan catatan atribusi sumber, commit, dan lisensi di tiap berkas:
 - **`GoogleChrome/modern-web-guidance`** (`Apache-2.0`): referensi passkey, sanitasi HTML, Trusted Types, performa INP/long tasks, dan pengumuman error aksesibel.
 - **`obra/superpowers`** (`MIT`): `root-cause-tracing.md` pada `debugging-protocol/references/`.
+- **`miqdadbadjuber/anti-slop`** (`MIT`): `mobile-layout.md` pada `clean-code-standards/references/` dan adaptasi ringkas `copywriting-antislop.md` pada `frontend-design/references/`.
 - Daftar lengkap permalink sumber dan salinan teks lisensi tersedia di [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Repositori ini memuat salinan selektif berkas dokumentasi Markdown dari proyek pihak ketiga di bawah folder `references/`. Salinan lengkap teks lisensi masing-masing proyek hulu tersedia di [`LICENSES/Apache-2.0-modern-web-guidance.txt`](LICENSES/Apache-2.0-modern-web-guidance.txt) dan [`LICENSES/MIT-obra-superpowers.txt`](LICENSES/MIT-obra-superpowers.txt).
+Repositori ini memuat salinan selektif berkas dokumentasi Markdown dari proyek pihak ketiga di bawah folder `references/`. Salinan lengkap teks lisensi masing-masing proyek hulu tersedia di [`LICENSES/Apache-2.0-modern-web-guidance.txt`](LICENSES/Apache-2.0-modern-web-guidance.txt), [`LICENSES/MIT-obra-superpowers.txt`](LICENSES/MIT-obra-superpowers.txt), dan [`LICENSES/MIT-miqdadbadjuber-anti-slop.txt`](LICENSES/MIT-miqdadbadjuber-anti-slop.txt).
 
 | Berkas di Repo Ini | URL Permalink Hulu | Lisensi | Perubahan |
 |---|---|---|---|
@@ -12,3 +12,5 @@ Repositori ini memuat salinan selektif berkas dokumentasi Markdown dari proyek p
 | `.agents/skills/clean-code-standards/references/break-up-long-tasks.md` | https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance/guides/performance/break-up-long-tasks.md | Apache-2.0 | hanya penambahan header atribusi |
 | `.agents/skills/clean-code-standards/references/accessible-error-announcement.md` | https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance/guides/accessibility/accessible-error-announcement.md | Apache-2.0 | hanya penambahan header atribusi |
 | `.agents/skills/debugging-protocol/references/root-cause-tracing.md` | https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/root-cause-tracing.md | MIT, Copyright (c) 2025 Jesse Vincent | hanya penambahan header atribusi |
+| `.agents/skills/clean-code-standards/references/mobile-layout.md` | https://github.com/miqdadbadjuber/anti-slop/blob/6437589dbe16b664f2f4e09ec93d66ab3452b3b5/skills/antislop-layoutmobile/SKILL.md | MIT, Copyright (c) 2026 Miqdad Badjuber (antislop) | penambahan header atribusi, penghapusan frontmatter dan rujukan antislop.md |
+| `.agents/skills/frontend-design/references/copywriting-antislop.md` | https://github.com/miqdadbadjuber/anti-slop/blob/6437589dbe16b664f2f4e09ec93d66ab3452b3b5/skills/antislop-copywriting/SKILL.md | MIT, Copyright (c) 2026 Miqdad Badjuber (antislop) | adaptasi ringkas (pola inti & checklist) tanpa rujukan antislop.md |
