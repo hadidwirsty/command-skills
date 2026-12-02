@@ -7,11 +7,8 @@ Rule ini dimuat sebagai aturan global pengguna (`user_global`) dan berlaku di se
 Seluruh output percakapan — status, checkpoint, laporan, pertanyaan, dan pesan ke user — **WAJIB menggunakan Bahasa Indonesia**.
 
 ### 2. Wording Antarmuka Pengguna (UI Copywriting)
-Seluruh teks yang tampil di layar pengguna — judul halaman, label tombol, placeholder, modal, notifikasi toast, badge status, tooltip, dan teks deskripsi — **WAJIB menggunakan Bahasa Indonesia murni yang konsisten dan TIDAK BOLEH dicampur dengan Bahasa Inggris**.
+Untuk aplikasi berbahasa Indonesia, seluruh teks yang tampil di layar pengguna — judul halaman, label tombol, placeholder, modal, notifikasi toast, badge status, tooltip, dan teks deskripsi — **WAJIB menggunakan Bahasa Indonesia murni yang konsisten dan TIDAK BOLEH dicampur dengan Bahasa Inggris**.
 Contoh penyesuaian wajib:
-- *Order Ritase* → *Tambah Ritase* / *Catat Ritase*
-- *Total Trips* → *Total Ritase*
-- *Fleet* → *Armada*
 - *Dashboard* → *Dasbor* / *Beranda Operasional*
 - *Due Soon* → *Segera Jatuh Tempo*
 - *Draft* → *Draf* / *Konsep*
