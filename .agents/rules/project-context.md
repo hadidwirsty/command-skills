@@ -2,17 +2,15 @@
 _Last updated: 2026-09-12_
 
 ## Project Overview
-Repository **sumber master (Single Source of Truth)** berisi skills, custom commands, dan prompt files untuk ekosistem AI coding: Antigravity IDE/CLI dan Gemini CLI. Tidak ada kode program produksi di sini — isinya murni file konfigurasi dan instruksi AI agent. Seluruh legacy workflow telah dimigrasikan menjadi standar modern **Antigravity 2.0 Skills** dengan dukungan first-class slash commands (`/<skill-name>`).
+Repository **sumber master (Single Source of Truth)** berisi skills dan rules untuk ekosistem AI coding: Antigravity IDE/CLI. Tidak ada kode program produksi di sini — isinya murni file konfigurasi dan instruksi AI agent. Seluruh legacy workflow telah dimigrasikan menjadi standar modern **Antigravity 2.0 Skills** dengan dukungan first-class slash commands (`/<skill-name>`).
 
 ## Tech Stack
 
 | Category | Tool / Format | Keterangan |
 |---|---|---|
-| Language | Markdown + TOML + YAML | Format file utama; tidak ada kode program |
-| Antigravity Skills | `.agents/skills/*/SKILL.md` | Standar utama; 41 skills (23 foundation + 18 scaffold); auto-trigger & slash commands |
+| Language | Markdown + YAML | Format file utama; tidak ada kode program |
+| Antigravity Skills | `.agents/skills/*/SKILL.md` | Standar utama; 32 skills (21 foundation + 11 scaffold); auto-trigger & slash commands |
 | Antigravity Rules | `.agents/rules/*.md` | Always-on standing rules per workspace |
-| Gemini CLI commands | `.gemini/commands/scaffold/*.toml` | TOML dengan key `description` dan `prompt`; dipanggil `/scaffold:nama` |
-| Gemini CLI skills | `.gemini/skills/*/SKILL.md` | Format identik dengan Antigravity skills |
 | Version Control | Git | Dilacak di GitHub (`https://github.com/hadidwirsty/command-skills.git`) |
 
 ## Architecture
@@ -23,7 +21,6 @@ Seluruh kemampuan (perencanaan, eksekusi, audit, testing, edukasi) dikemas dalam
 **Distribusi:** Skills di-deploy ke sistem global via Symbolic Link:
 - `~/.gemini/config/skills/` (Antigravity Global)
 - `~/.agents/skills/` (Global Fallback)
-- `~/.gemini/skills/` (Gemini CLI)
 
 ## Directory Structure
 
@@ -33,11 +30,7 @@ command-skills/
 │   ├── rules/                  → Standing rules per workspace
 │   │   ├── project-standards.md → Always-on rule (bahasa, standar wajib, batasan)
 │   │   └── project-context.md  → Context Memory ini (ditulis/diperbarui berkala)
-│   └── skills/                 → 41 Skills (23 Foundation + 18 Scaffold)
-├── .gemini/                    → Gemini CLI
-│   ├── commands/scaffold/      → Custom commands (.toml)
-│   └── skills/                 → Skills symlinks
-├── .github/                    → Template & workflow actions
+│   └── skills/                 → 32 Skills (21 Foundation + 11 Scaffold)
 ├── README.md                   → Dokumentasi master repositori
 └── .gitignore                  → Git configuration
 ```
@@ -55,7 +48,6 @@ command-skills/
 | Service | Purpose | Integration Method |
 |---|---|---|
 | Antigravity IDE & CLI | Platform AI utama | File `.agents/skills/`, `.agents/rules/` |
-| Gemini CLI | Target tool CLI sekunder | File `.gemini/commands/`, `.gemini/skills/` |
 | Intervals.icu | Integrasi MCP sports coaching | Tools MCP `intervals-icu` |
 
 ## Environment Variables
