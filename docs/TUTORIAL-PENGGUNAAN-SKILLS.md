@@ -1,6 +1,6 @@
 # 📘 Tutorial Lengkap Penggunaan Seluruh Skills — Antigravity 2.0
 
-Panduan ini adalah referensi operasional master untuk seluruh **32 Skills di repositori `command-skills`** (+ 2 skills analisis olahraga global) yang terpasang pada lingkungan **Antigravity IDE & CLI**.
+Panduan ini adalah referensi operasional master untuk seluruh **33 Skills di repositori `command-skills`** (+ 2 skills analisis olahraga global) yang terpasang pada lingkungan **Antigravity IDE & CLI**.
 
 ---
 
@@ -9,7 +9,7 @@ Panduan ini adalah referensi operasional master untuk seluruh **32 Skills di rep
 2. [Alur Siklus Hidup Standar (SDLC Flow)](#2-alur-siklus-hidup-standar-sdlc-flow)
 3. [Panduan Operasional 11 Alur Kerja (`scaffold-*` Skills)](#3-panduan-operasional-11-alur-kerja-scaffold--skills)
 4. [Panduan 10 Process & Discipline Skills](#4-panduan-10-process--discipline-skills)
-5. [Panduan 11 Technical Foundation Skills](#5-panduan-11-technical-foundation-skills)
+5. [Panduan 12 Technical Foundation Skills](#5-panduan-12-technical-foundation-skills)
 6. [Panduan 2 Domain Sports Coaching Skills](#6-panduan-2-domain-sports-coaching-skills)
 7. [Strategi Duet Model AI (Gemini Flash & Claude Thinking)](#7-strategi-duet-model-ai)
 
@@ -204,7 +204,7 @@ Skill-skill ini adalah **aturan perilaku dan kedisiplinan otomatis** yang menjag
 
 ---
 
-## 🏛️ 5. Panduan 11 Technical Foundation Skills
+## 🏛️ 5. Panduan 12 Technical Foundation Skills
 
 Skill-skill ini menetapkan **standar mutu teknis, keamanan, dan arsitektur** pada kode yang dihasilkan:
 
@@ -219,6 +219,7 @@ Skill-skill ini menetapkan **standar mutu teknis, keamanan, dan arsitektur** pad
 9. **`opensource-readme-generator`** — Template pembuatan dokumen README.md kelas dunia untuk repositori open-source.
 10. **`study`** — Mesin pembelajaran interaktif berbasis active-recall, kuis bertahap, dan pembuat cheat sheet Markdown.
 11. **`unvibe`** — Mesin kepemilikan kode: wawancara logika kode AI dan latihan rekonstruksi mandiri.
+12. **`fullstack-mentor`** — Pendamping belajar Backend/Full-Stack (Go, Node/TS, Python) dengan active-recall, latihan bertingkat, dan anti vibe-coding.
 
 ---
 

@@ -9,7 +9,7 @@ Repository **sumber master (Single Source of Truth)** berisi skills dan rules un
 | Category | Tool / Format | Keterangan |
 |---|---|---|
 | Language | Markdown + YAML | Format file utama; tidak ada kode program |
-| Antigravity Skills | `.agents/skills/*/SKILL.md` | Standar utama; 32 skills (21 foundation + 11 scaffold); auto-trigger & slash commands |
+| Antigravity Skills | `.agents/skills/*/SKILL.md` | Standar utama; 33 skills (22 foundation + 11 scaffold); auto-trigger & slash commands |
 | Antigravity Rules | `.agents/rules/*.md` | Always-on standing rules per workspace |
 | Version Control | Git | Dilacak di GitHub (`https://github.com/hadidwirsty/command-skills.git`) |
 
@@ -30,7 +30,7 @@ command-skills/
 │   ├── rules/                  → Standing rules per workspace
 │   │   ├── project-standards.md → Always-on rule (bahasa, standar wajib, batasan)
 │   │   └── project-context.md  → Context Memory ini (ditulis/diperbarui berkala)
-│   └── skills/                 → 32 Skills (21 Foundation + 11 Scaffold)
+│   └── skills/                 → 33 Skills (22 Foundation + 11 Scaffold)
 ├── README.md                   → Dokumentasi master repositori
 └── .gitignore                  → Git configuration
 ```

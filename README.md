@@ -1,6 +1,6 @@
 # 🚀 Command Skills — Panduan Lengkap Skills & Workflows Global
 
-Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (32 Skills di workspace / 34 Skills Global) yang terpasang secara global di **Antigravity IDE & CLI**. Seluruh 11 alur kerja aktif telah dimigrasikan menjadi **Antigravity 2.0 Modern Skills** dengan dukungan first-class slash commands (`/scaffold-*`).
+Repositori ini adalah **Single Source of Truth** untuk seluruh **Skills** (33 Skills di workspace / 35 Skills Global) yang terpasang secara global di **Antigravity IDE & CLI**. Seluruh 11 alur kerja aktif telah dimigrasikan menjadi **Antigravity 2.0 Modern Skills** dengan dukungan first-class slash commands (`/scaffold-*`).
 
 > 📖 **Panduan Operasional Lengkap:** Lihat [**`docs/TUTORIAL-PENGGUNAAN-SKILLS.md`**](docs/TUTORIAL-PENGGUNAAN-SKILLS.md) untuk tutorial mendalam, contoh prompt nyata, dan pemetaan seluruh skill.
 
@@ -44,7 +44,7 @@ Semua workflow dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau ter
 
 ---
 
-## 🛠️ Panduan Skills Global (23 Skills)
+## 🛠️ Panduan Skills Global (24 Skills)
 
 Skills terbagi menjadi 3 kategori utama:
 
@@ -77,30 +77,32 @@ Skills terbagi menjadi 3 kategori utama:
     - *Fungsi:* Sesi belajar aktif (active-recall), tanya jawab kuis (maks 5 soal), validasi jawaban, dan distilasi cheat sheet Markdown terstruktur.
 12. **`unvibe`**
     - *Fungsi:* Mengambil alih kepemilikan kode AI (*code ownership*), latihan reimplementasi fungsi LeetCode-style di `.unvibe/`, dan pencatatan pemahaman.
+13. **`fullstack-mentor`**
+    - *Fungsi:* Pendamping belajar Backend/Full-Stack (Go, Node/TS, Python) dengan active-recall, latihan bertingkat, dan anti vibe-coding.
 
 ### C. Technical & Architecture Skills (Standar Koding & Domain)
 
-13. **`clean-code-standards`**
+14. **`clean-code-standards`**
     - *Fungsi:* Standar koding universal (TS/React, Vue, Python, Go, Java) untuk import ordering, naming convention, dan struktur internal file.
-14. **`technical-constitution`**
+15. **`technical-constitution`**
     - *Fungsi:* Konstitusi teknis tertinggi project untuk arsitektur, ketahanan error, dan TDD.
-15. **`database-design`**
+16. **`database-design`**
     - *Fungsi:* Konvensi migrasi DB, strategi indeks, dan pola expand-contract schema.
-16. **`api-contract-sync`**
+17. **`api-contract-sync`**
     - *Fungsi:* Menjaga sinkronisasi tipe API frontend & backend berbasis OpenAPI / JSON Schema.
-17. **`frontend-design`**
+18. **`frontend-design`**
     - *Fungsi:* Pengarah estetika UI modern (typography, warna, mikro-animasi) tanpa placeholder.
-18. **`knowledge-searching`**
+19. **`knowledge-searching`**
     - *Fungsi:* Pencarian dokumentasi & contoh kode untuk pustaka/framework luar.
-19. **`debugging-protocol`**
+20. **`debugging-protocol`**
     - *Fungsi:* Protokol pelacakan bug sistematis berbasis hipotesis empiris.
-20. **`opensource-readme-generator`**
+21. **`opensource-readme-generator`**
     - *Fungsi:* Template penulisan README.md kelas dunia untuk repositori open-source.
-21. **`sequential-thinking`**
+22. **`sequential-thinking`**
     - *Fungsi:* Penalaran reflektif bertahap untuk pemecahan masalah yang sangat rumit.
-22. **`running-coach-analysis`**
+23. **`running-coach-analysis`**
     - *Fungsi:* Analisis coaching lari profesional berbasis data Intervals.icu MCP.
-23. **`training-load-analysis`**
+24. **`training-load-analysis`**
     - *Fungsi:* Interpretasi beban latihan atlet (CTL, ATL, TSB, Ramp Rate).
 
 ---
