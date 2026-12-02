@@ -177,3 +177,4 @@ Aturan global *always-on* (`.agents/rules/project-standards.md`) juga dihubungka
 Sebagian berkas di folder `references/` diadaptasi secara selektif (hanya Markdown, tanpa skrip) dengan catatan atribusi sumber, commit, dan lisensi di tiap berkas:
 - **`GoogleChrome/modern-web-guidance`** (`Apache-2.0`): referensi passkey, sanitasi HTML, Trusted Types, performa INP/long tasks, dan pengumuman error aksesibel.
 - **`obra/superpowers`** (`MIT`): `root-cause-tracing.md` pada `debugging-protocol/references/`.
+- Daftar lengkap permalink sumber dan salinan teks lisensi tersedia di [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

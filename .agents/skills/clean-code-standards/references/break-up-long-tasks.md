@@ -1,5 +1,5 @@
-> **Sumber:** `GoogleChrome/modern-web-guidance` (`skills/modern-web-guidance/guides/performance/break-up-long-tasks.md`)
-> **Commit:** `9eb7c2884b645e85d6da1731fcaa96f5146f01a6` | **Lisensi:** Apache-2.0
+> **Sumber:** https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance/guides/performance/break-up-long-tasks.md
+> **Lisensi:** Apache-2.0 (lihat THIRD_PARTY_NOTICES.md di root repo) | **Perubahan:** hanya penambahan header ini
 
 # Break Up Long Tasks
 

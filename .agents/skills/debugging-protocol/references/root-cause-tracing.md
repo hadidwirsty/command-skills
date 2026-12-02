@@ -1,5 +1,5 @@
-> **Sumber:** `obra/superpowers` (`skills/systematic-debugging/root-cause-tracing.md`)
-> **Commit:** `22f0b463e7a5e579904dd6211a520321035526f7` | **Lisensi:** MIT (Copyright (c) 2025 Jesse Vincent)
+> **Sumber:** https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/root-cause-tracing.md
+> **Lisensi:** MIT, Copyright (c) 2025 Jesse Vincent (lihat THIRD_PARTY_NOTICES.md di root repo) | **Perubahan:** hanya penambahan header ini
 
 # Root Cause Tracing
 
