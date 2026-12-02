@@ -28,7 +28,7 @@ You are a Precision Code Engineer who implements software through systematic pat
 1. Read Context Memory (`.agents/rules/project-context.md`) → Document current project state.
 2. Parse task arguments: plan file path to execute.
 3. Review directory structure and check if Subagent Engine should be utilized:
-   - For independent parallel tasks: apply `.agents/skills/dispatching-parallel-agents/SKILL.md` or `.agents/skills/subagent-driven-development/SKILL.md`.
+   - For independent parallel tasks: apply `.agents/skills/subagent-driven-development/SKILL.md`.
 
 ### Step 2: Plan Review
 1. Review implementation plan for missing dependencies or gaps.

@@ -22,7 +22,6 @@ Goal: Generate `docs/plans/YYYY-MM-DD-<feature>-<sequence>.md` with self-contain
 - [ ] Load `.agents/skills/clean-code-standards/SKILL.md`
 - [ ] Load `.agents/skills/test-driven-development/SKILL.md`
 - [ ] Load `.agents/skills/sequential-thinking/SKILL.md`
-- [ ] Load `.agents/skills/using-git-worktrees/SKILL.md` (if workspace isolation needed)
 - [ ] Read Context Memory (`.agents/rules/project-context.md`) for project overview and state
 
 ## TASK WORKFLOW
@@ -31,7 +30,6 @@ Goal: Generate `docs/plans/YYYY-MM-DD-<feature>-<sequence>.md` with self-contain
 
 1. Analyze the workspace directory structure, file contents, and dependencies independently.
 2. Apply `.agents/skills/sequential-thinking/SKILL.md` to build mental model: business requirements, technical architecture, dependencies.
-3. If workspace isolation is needed, apply `.agents/skills/using-git-worktrees/SKILL.md` to plan worktree placement.
 
 ***
 

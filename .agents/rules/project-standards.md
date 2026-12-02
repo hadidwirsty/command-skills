@@ -39,7 +39,7 @@ Kode program, nama variabel, schema database, tipe TypeScript, rute API internal
 Context lengkap project (tech stack, arsitektur, dev commands) disimpan di `.agents/rules/project-context.md`. Jalankan `/scaffold-onboard` sekali di awal untuk generate/perbarui file ini.
 
 ## 5. Skills & Slash Commands yang Tersedia
-Ketik `/` di Agent chat untuk lihat daftar lengkap. Yang sering dipakai: `/scaffold-plan`, `/scaffold-execute`, `/scaffold-test`, `/scaffold-review`, `/scaffold-commit`, `/scaffold-debug`.
+Ketik `/` di Agent chat untuk lihat daftar lengkap. Yang sering dipakai: `/scaffold-plan`, `/scaffold-execute`, `/scaffold-review`, `/scaffold-commit`, `/scaffold-debug`.
 
 ## 6. Hirarki Aturan & Referensi
 1. **Antigravity System & Safety Instructions:** Batasan platform, izin akses, sandbox, dan proteksi kredensial.

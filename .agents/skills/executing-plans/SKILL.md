@@ -18,7 +18,7 @@ Muat rencana kerja (*plan*), tinjau secara kritis, eksekusi setiap tugas dalam b
 ## Alur Eksekusi
 
 ### Langkah 1: Muat & Tinjau Rencana Kerja
-1. Pastikan bekerja di workspace yang aman/terisolasi (`using-git-worktrees` jika diperlukan).
+1. Pastikan bekerja di workspace yang aman/terisolasi.
 2. Baca file rencana implementasi (`docs/plans/YYYY-MM-DD-*.md`).
 3. Lakukan peninjauan kritis: identifikasi apakah ada ketergantungan yang hilang atau ketidakjelasan.
 

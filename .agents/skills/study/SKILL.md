@@ -15,9 +15,9 @@ Sesi pembelajaran aktif (*active-recall*) yang mengubah konsep teknis yang rumit
 ## Cara Pemanggilan
 
 ```text
-/scaffold-study                         # Tanya topik atau file apa yang ingin dipelajari
-/scaffold-study <topik>                 # Pelajari konsep spesifik (contoh: /scaffold-study cgnat, /scaffold-study select-case)
-/scaffold-study <file_path>             # Pelajari logika/pola arsitektur dari file tertentu di codebase
+/study                         # Tanya topik atau file apa yang ingin dipelajari
+/study <topik>                 # Pelajari konsep spesifik (contoh: /study cgnat, /study select-case)
+/study <file_path>             # Pelajari logika/pola arsitektur dari file tertentu di codebase
 ```
 
 ---

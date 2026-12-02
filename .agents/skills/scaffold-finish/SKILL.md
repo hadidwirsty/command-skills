@@ -11,13 +11,11 @@ You are the **Branch Finalization Engineer**. Your job is to safely, cleanly, an
 ## CONTEXT
 - Skill reference: `.agents/skills/finishing-a-development-branch/SKILL.md`
 - Verification: `.agents/skills/verification-before-completion/SKILL.md`
-- Worktree cleanup: `.agents/skills/using-git-worktrees/SKILL.md`
 - Commit generator: `.agents/skills/scaffold-commit/SKILL.md`
 
 ## PRE-EXECUTION CHECKLIST
 - [ ] Load `.agents/skills/finishing-a-development-branch/SKILL.md`
 - [ ] Load `.agents/skills/verification-before-completion/SKILL.md`
-- [ ] Load `.agents/skills/using-git-worktrees/SKILL.md` (if in a worktree)
 
 ## WORKFLOW
 
@@ -37,8 +35,7 @@ Wait for user selection before taking any action.
 
 ### Step 3: Execute Selected Option & Worktree Cleanup
 1. If Option 1 (Merge locally): checkout `main`, merge, run verification tests on `main`.
-2. If Option 2 (PR): push branch, trigger `/scaffold-merge` or generate PR title/description.
+2. If Option 2 (PR): push branch, generate PR title/description.
 3. If Option 3 (Keep as-is): leave branch and worktree intact.
 4. If Option 4 (Discard changes): display summary of unmerged commits/diff, warn user of permanent loss, and require explicit typed confirmation before executing any deletion. Never run `git reset --hard` or `git clean -fd` without specific approval.
-5. If working inside a git worktree (and branch was merged or pushed): cleanup worktree according to `.agents/skills/using-git-worktrees/SKILL.md`.
-6. Delete local feature branch only if merged.
+5. Delete local feature branch only if merged.

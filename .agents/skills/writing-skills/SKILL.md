@@ -51,4 +51,4 @@ Langkah-langkah terstruktur yang harus diikuti agent AI.
 ## Skill Discovery Optimization (SDO)
 
 - **Deskripsi Berfokus Pada "Kapan Menggunakan":** `description` dalam YAML frontmatter HARUS menjelaskan kondisi pemicu pemicuan skill (mulai dengan "Gunakan saat..."), BUKAN merangkum alur kerja skill. Jika deskripsi merangkum alur kerja, agent dapat mengambil *shortcut* tanpa membaca isi file `SKILL.md` lengkap.
-- **Nama Terstruktur:** Gunakan nama berformat *verb-first* (contoh: `writing-skills`, `using-git-worktrees`).
+- **Nama Terstruktur:** Gunakan nama berformat *verb-first* (contoh: `writing-skills`, `executing-plans`).

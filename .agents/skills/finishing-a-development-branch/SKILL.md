@@ -54,7 +54,7 @@ Pilihan Anda? (1/2/3/4)
 
 - **Opsi 2 (Push & Pull Request):**
   1. `git push -u origin <feature-branch>`
-  2. Rekomendasikan pemicuan `/scaffold-merge` untuk meng-generate judul & deskripsi PR yang rapi.
+  2. Susun judul & deskripsi PR yang rapi dari git diff.
 
 - **Opsi 3 (Simpan Branch):**
   1. Biarkan branch dan worktree tetap utuh.
