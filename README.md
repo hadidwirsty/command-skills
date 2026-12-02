@@ -18,10 +18,13 @@ command-skills/
 │       ├── clean-code-standards/ → Core + 14 references/ (per ekosistem, frontend, mobile, INP, a11y, komentar)
 │       ├── technical-constitution/ → Core + 8 references/ (konkurensi, API, config, perf, dll.)
 │       ├── fullstack-mentor/     → Core + 6 references/ (roadmap M1–M8, Go, passkey & XSS)
+│       ├── frontend-design/      → Core + 2 references/ (ui-antislop, copywriting-antislop)
 │       ├── debugging-protocol/   → Core + 1 reference (root-cause-tracing) + 1 template
 │       └── ...                   → Skill lainnya
 ├── docs/
 │   └── TUTORIAL-PENGGUNAAN-SKILLS.md
+├── LICENSES/                     → Salinan teks lisensi penuh referensi pihak ketiga
+├── THIRD_PARTY_NOTICES.md        → Daftar permalink sumber, lisensi, dan catatan perubahan
 └── README.md
 ```
 

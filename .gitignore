@@ -7,3 +7,8 @@
 docs/debugging/
 docs/plans/
 
+
+# Local secrets and learning progress
+.env
+.env.*
+.mentor/

@@ -208,18 +208,18 @@ Skill-skill ini adalah **aturan perilaku dan kedisiplinan otomatis** yang menjag
 
 Skill-skill ini menetapkan **standar mutu teknis, keamanan, dan arsitektur** pada kode yang dihasilkan:
 
-1. **`clean-code-standards`** — Konvensi penamaan, urutan import, dan struktur internal komponen/modul (TypeScript, Go, Python, Java).
-2. **`technical-constitution`** — Standar arsitektur tertinggi (SUPREME): ketahanan sistem, penanganan error, dan *testability-first*.
+1. **`clean-code-standards`** — Konvensi penamaan, urutan import, dan struktur internal (core + 14 `references/`: per ekosistem, frontend, mobile, INP, a11y, dan kebersihan komentar).
+2. **`technical-constitution`** — Standar arsitektur, ketahanan error, testing, keamanan, dan anti-AI slop (core + 8 `references/`: konkurensi, resource, API, config, performa, serialisasi, logging, dependensi).
 3. **`database-design`** — Konvensi skema basis data: strategi indeks, skrip migrasi aman, dan pola *expand-contract*.
 4. **`api-contract-sync`** — Menjaga keselarasan tipe antara frontend dan backend berbasis OpenAPI/JSON Schema.
-5. **`frontend-design`** — Panduan estetika antarmuka modern: tipografi unik, mikro-animasi, dan larangan memakai placeholder.
-6. **`debugging-protocol`** — Metodologi pembuktian hipotesis akar masalah sebelum menyentuh kode produksi.
+5. **`frontend-design`** — Panduan estetika antarmuka modern (tipografi unik, mikro-animasi, tanpa placeholder), dilengkapi `references/ui-antislop.md` dan `references/copywriting-antislop.md`.
+6. **`debugging-protocol`** — Metodologi pembuktian hipotesis akar masalah sebelum menyentuh kode produksi, dilengkapi `references/root-cause-tracing.md`.
 7. **`knowledge-searching`** — Mekanisme penelusuran dokumentasi resmi dan best practices pustaka eksternal.
 8. **`sequential-thinking`** — Penalaran reflektif berantai untuk membedah masalah multi-langkah dan trade-off rumit.
 9. **`opensource-readme-generator`** — Template pembuatan dokumen README.md kelas dunia untuk repositori open-source.
 10. **`study`** — Mesin pembelajaran interaktif berbasis active-recall, kuis bertahap, dan pembuat cheat sheet Markdown.
 11. **`unvibe`** — Mesin kepemilikan kode: wawancara logika kode AI dan latihan rekonstruksi mandiri.
-12. **`fullstack-mentor`** — Pendamping belajar Backend/Full-Stack (Go, Node/TS, Python) dengan active-recall, latihan bertingkat, dan anti vibe-coding.
+12. **`fullstack-mentor`** — Pendamping belajar Backend/Full-Stack (Go, Node/TS, Python) dengan active-recall, latihan bertingkat, anti vibe-coding, dan 6 `references/` (roadmap M1–M8, Go, passkey & sanitasi XSS).
 
 ---
 

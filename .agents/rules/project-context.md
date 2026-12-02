@@ -1,5 +1,5 @@
 # Context Memory — command-skills
-_Last updated: 2026-09-12_
+_Last updated: 2026-12-02_
 
 ## Project Overview
 Repository **sumber master (Single Source of Truth)** berisi skills dan rules untuk ekosistem AI coding: Antigravity IDE/CLI. Tidak ada kode program produksi di sini — isinya murni file konfigurasi dan instruksi AI agent. Seluruh legacy workflow telah dimigrasikan menjadi standar modern **Antigravity 2.0 Skills** dengan dukungan first-class slash commands (`/<skill-name>`).
@@ -16,7 +16,7 @@ Repository **sumber master (Single Source of Truth)** berisi skills dan rules un
 ## Architecture
 
 **Style:** Unified Skills Architecture — satu standar tunggal berbasis direktori skill Antigravity 2.0.
-Seluruh kemampuan (perencanaan, eksekusi, audit, testing, edukasi) dikemas dalam bentuk direktori `.agents/skills/<name>/` yang memuat `SKILL.md`.
+Seluruh kemampuan (perencanaan, eksekusi, audit, testing, edukasi) dikemas dalam bentuk direktori `.agents/skills/<name>/` yang memuat `SKILL.md` inti dan opsional folder `references/` untuk pemuatan bertahap (*progressive disclosure*).
 
 **Distribusi:** Skills di-deploy ke sistem global via Symbolic Link:
 - `~/.gemini/config/skills/` (Antigravity Global)
@@ -30,7 +30,10 @@ command-skills/
 │   ├── rules/                  → Standing rules per workspace
 │   │   ├── project-standards.md → Always-on rule (bahasa, standar wajib, batasan)
 │   │   └── project-context.md  → Context Memory ini (ditulis/diperbarui berkala)
-│   └── skills/                 → 33 Skills (22 Foundation + 11 Scaffold)
+│   └── skills/                 → 33 Skills (22 Foundation + 11 Scaffold; core + references/)
+├── docs/                       → Panduan operasional (TUTORIAL-PENGGUNAAN-SKILLS.md)
+├── LICENSES/                   → Salinan lisensi penuh referensi pihak ketiga
+├── THIRD_PARTY_NOTICES.md      → Daftar atribusi & permalink sumber pihak ketiga
 ├── README.md                   → Dokumentasi master repositori
 └── .gitignore                  → Git configuration
 ```
