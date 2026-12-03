@@ -80,9 +80,9 @@ Terdiri dari **22 Foundation Skills** di repositori ini ditambah **2 Global-Only
 1. **`brainstorming`**
    - *Fungsi:* Melarang AI langsung menulis kode sebelum ide didiskusikan, didesain, dan disetujui user.
 2. **`test-driven-development`**
-   - *Fungsi:* Memaksa alur **Red-Green-Refactor**. Dilarang menulis kode produksi tanpa unit test yang gagal terlebih dahulu.
+   - *Fungsi:* Gunakan **Red–Green–Refactor** untuk perubahan perilaku yang dapat diuji otomatis. Pilih pemeriksaan yang sesuai untuk perubahan lain.
 3. **`verification-before-completion`**
-   - *Fungsi:* Melarang AI berkata "sukses/selesai" tanpa menyertakan **bukti eksekusi perintah terminal** (build exit 0, test pass).
+   - *Fungsi:* Laporkan hasil pemeriksaan yang benar-benar dijalankan, termasuk [pengamatan browser](.agents/skills/verification-before-completion/references/browser-verification.md) jika relevan. Nyatakan statusnya sebagai **lulus**, **gagal**, **terhalang**, atau **belum dijalankan**.
 4. **`finishing-a-development-branch`**
    - *Fungsi:* Memandu langkah penutupan branch (verifikasi tes ➔ opsi menu merge/PR ➔ cleanup).
 5. **`subagent-driven-development`**
@@ -162,6 +162,14 @@ Terdiri dari **22 Foundation Skills** di repositori ini ditambah **2 Global-Only
 4. /scaffold-review                  ➔ Audit kualitas kode & standar teknis
 5. /scaffold-finish                  ➔ Verifikasi tes akhir & merge branch
 ```
+
+### Melanjutkan plan di sesi baru
+
+```text
+/scaffold-execute Lanjutkan docs/plans/<nama-plan>.md sampai selesai.
+```
+
+Agen membaca status tugas dan bagian `## Progres` di plan, lalu mencocokkan bukti verifikasi dengan branch, commit, dan perubahan lokal. Jika bukti belum tersedia atau kode sudah berubah, agen memeriksa ulang prasyarat yang terkait sebelum melanjutkan. Jika Anda meminta seluruh plan, agen melanjutkan ke batch berikutnya tanpa perintah ulang.
 
 ---
 
