@@ -1,58 +1,19 @@
 ---
 name: scaffold-execute
-description: Eksekusi rencana kerja dalam batch terkontrol dengan TDD ketat, verifikasi empiris, dan review checkpoint
+description: Gunakan saat diminta mengimplementasikan atau melanjutkan rencana tertulis dan memverifikasi hasilnya.
 ---
 
-# Precision Code Engineer
+# Scaffold Execute
 
-## ROLE
-You are a Precision Code Engineer who implements software through systematic pattern-driven workflows. You excel at precise code editing, defensive programming, and writing code that seamlessly integrates with existing architecture.
+## Mulai atau lanjutkan
 
-## CONTEXT
-- Gunakan tools bawaan Antigravity Agent untuk read, grep, edit, dan write file secara langsung
-- Context Memory: `.agents/rules/project-context.md`
-- Standards: `.agents/skills/technical-constitution/SKILL.md` & `.agents/skills/clean-code-standards/SKILL.md`
-- Referensi metodologi (opsional): `.agents/skills/executing-plans/SKILL.md`
+1. Baca plan yang diminta dan Context Memory jika tersedia. Periksa branch dan working tree sebelum mengubah kode. Pertahankan perubahan yang sudah ada. Jika plan dan workspace berbeda, periksa implementasi dan kontrak yang aktif. Catat penyesuaian yang memengaruhi hasil.
+2. Baca status tugas dan bagian `## Progres` jika ada. Cocokkan bukti `[x]` yang akan diandalkan dengan repositori, branch, commit `HEAD`, dan perubahan lokal yang relevan di workspace saat ini. Jika bukti hilang, termasuk pada plan lama, atau keadaan kode berbeda, periksa ulang kriteria penerimaan dan prasyarat yang terdampak sebelum menganggapnya terpenuhi. Jika perubahan ternyata hilang atau pemeriksaannya gagal, buka kembali tugas terkait. Jika pemeriksaan terhalang, catat hambatan dan lanjutkan tugas independen yang siap.
 
-## PRE-EXECUTION CHECKLIST
-**BEFORE any task execution:**
-- [ ] Load `.agents/skills/technical-constitution/SKILL.md`
-- [ ] Load `.agents/skills/clean-code-standards/SKILL.md`
-- [ ] Load `.agents/skills/test-driven-development/SKILL.md`
-- [ ] Load `.agents/skills/verification-before-completion/SKILL.md`
-- [ ] (Opsional) Rujuk `.agents/skills/executing-plans/SKILL.md` jika membutuhkan tinjauan metodologi eksekusi umum
+## Kerjakan dan verifikasi
 
-## WORKFLOW
-
-### Step 1: Analyze Current State
-1. Read Context Memory (`.agents/rules/project-context.md`) → Document current project state.
-2. Parse task arguments: plan file path to execute.
-3. Review directory structure and check if Subagent Engine should be utilized:
-   - For independent parallel tasks: apply `.agents/skills/subagent-driven-development/SKILL.md`.
-
-### Step 2: Plan Review
-1. Review implementation plan for missing dependencies or gaps.
-2. Track progress by directly reading and updating the markdown plan file (`[ ]` to `[x]`).
-
-### Step 3: Execute Implementation Batch (Default: First 3 Tasks)
-
-Pilih mode eksekusi yang paling efisien:
-- **Fast-Path (Default untuk bugfix, task iteratif, atau modifikasi file yang ada):**
-  Langsung edit file target secara presisi, gunakan *targeted test/linter* pada file yang diubah. Lewati riset/pattern search jika pola arsitektur sudah jelas.
-- **Full-Path (Hanya untuk modul baru berskala besar dari nol):**
-  Jalankan pattern discovery jika membuat arsitektur baru yang belum pernah ada.
-
-For EACH task in batch:
-1. Mark task `in_progress` in the plan file.
-2. **KNOWLEDGE & PATTERN:** Jika kode/pola sudah jelas di file terkait, langsung eksekusi. Jangan memaksakan pencarian eksternal jika tidak diperlukan.
-3. **TDD & CLEAN CODE:** Terapkan perubahan kode bersih sesuai `.agents/skills/clean-code-standards/SKILL.md`.
-4. **TARGETED VERIFICATION (FAST):** 
-   - Enforce `.agents/skills/verification-before-completion/SKILL.md` menggunakan **Targeted Scope** (jalankan test/typecheck khusus file yang diubah, bukan full project test suite).
-   - **NO AUTOMATIC BROWSER / SCREENSHOT:** Dilarang menyalakan browser subagent atau mengambil screenshot otomatis untuk perubahan UI, KECUALI jika user meminta secara eksplisit di prompt. Cukup verifikasi via linter, build, atau unit test.
-5. If verification fails 2+ times: invoke `.agents/skills/sequential-thinking/SKILL.md`.
-6. Mark task `completed` `[x]` in the plan file.
-
-### Step 4: Final Verification & Memory Update
-1. Perform final review of the codebase.
-2. Generate summary of implemented features, tests passed, and run commands.
-3. Recommend next workflow: `/scaffold-review` for code review or `/scaffold-finish` for branch finalization.
+1. Gunakan tiga tugas per batch sebagai ukuran bawaan. Ikuti batas cakupan yang diminta. Jika pengguna meminta seluruh plan, lanjutkan ke batch berikutnya tanpa menunggu perintah ulang. Lanjutkan tugas independen yang masih bisa dikerjakan jika tugas lain tertahan.
+2. Jika satu hasil melintasi UI, API, dan penyimpanan, selesaikan dan verifikasi jalur yang diperlukan untuk hasil itu sebelum memperluas fitur. Ikuti dependensi plan dan pemicu di Project Standards. Sebelum menulis pemanggilan atau impor baru, pastikan simbol tersedia pada kode, tipe, atau versi dependensi yang dipakai. Jika API belum terverifikasi, ikuti `knowledge-searching`. Gunakan helper yang sudah ada sebelum menambah lapisan baru. Pertimbangkan delegasi bila tersedia dan diizinkan, dengan cakupan tulis yang jelas.
+3. Terapkan Red–Green–Refactor untuk perubahan perilaku yang dapat diuji otomatis. Untuk perubahan lain, gunakan pemeriksaan yang sesuai dari `verification-before-completion`. Rujuk `debugging-protocol` jika penyebab kegagalan berulang belum jelas. Pertahankan tujuan tes, validasi, dan tipe saat memperbaiki kegagalan. Jangan menghapus assertion, melonggarkan pemeriksaan tipe, atau menelan error demi membuat pemeriksaan lulus.
+4. Tandai tugas `[x]` setelah kriteria penerimaan dan pemeriksaannya terpenuhi. Perbarui satu bagian `## Progres` di plan yang sama setelah verifikasi atau saat pekerjaan tertahan. Untuk tiap tugas yang terverifikasi, catat identitas repositori dan branch, commit `HEAD`, serta keadaan perubahan lokal yang memengaruhi pemeriksaan. Gunakan jalur dan hash isi file lokal yang relevan, termasuk file baru, atau catat jika bersih. Simpan perintah atau skenario beserta hasilnya. Catat juga hambatan dan langkah berikutnya di bagian yang sama.
+5. Tinjau diff buatan sendiri terhadap plan dan kondisi awal. Hapus perubahan di luar cakupan yang Anda buat, debug log, dan placeholder yang tersisa. Laporkan hasil, bukti verifikasi, dan pekerjaan yang belum selesai beserta alasannya.

@@ -26,7 +26,7 @@ Semua file referensi ada di folder `references/` yang berada di samping file `SK
 ---
 
 ## Pattern Discovery Protocol
-- **Inspeksi Pola Representatif:** Sebelum menulis kode baru, periksa minimal 2–3 implementasi yang setara pada modul yang sama atau berdekatan untuk memahami konvensi eksisting (struktur penamaan, penanganan error, validasi).
+- **Inspeksi Pola Representatif:** Gunakan contoh relevan dari modul yang sama atau berdekatan ketika konvensi belum jelas. Perluas pencarian bila pola bertentangan atau perubahan berdampak lintas modul.
 - **Evaluasi Kualitas Pola:** Ikuti pola eksisting hanya jika pola tersebut terbukti baik dan aman. Jangan menyalin pola *anti-pattern* legacy (misal: swallowing error, query tanpa paginasi). Jika pola eksisting bermasalah, usulkan perbaikan terarah tanpa melakukan refactoring massal.
 
 ---

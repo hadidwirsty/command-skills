@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Gunakan saat mengimplementasikan fitur baru, pengubah perilaku, refactoring, atau perbaikan bug — SEBELUM menulis kode produksi. Memaksa siklus Red-Green-Refactor.
+description: Gunakan saat mengimplementasikan perubahan perilaku dengan skenario yang dapat diuji otomatis, sebelum mengubah kode produksi.
 ---
 
 # Test-Driven Development (TDD)
@@ -11,23 +11,11 @@ Tulis tes terlebih dahulu. Saksikan tes tersebut gagal (RED). Tulis kode minimal
 
 **Prinsip Utama:** Jika kamu tidak melihat tes tersebut gagal secara langsung, kamu tidak tahu apakah tes tersebut benar-benar menguji hal yang benar.
 
-<HARD-GATE>
-JANGAN MENULIS KODE PRODUKSI TANPA TES YANG GAGAL TERLEBIH DAHULU.
-Jika kamu terlanjur menulis kode sebelum tes, hapus kode tersebut dan mulai dari awal dari penulisan tes.
-</HARD-GATE>
-
 ## Kapan Menggunakan
 
-**Selalu Gunakan Untuk:**
-- Fitur baru
-- Perbaikan bug (bugfix)
-- Refactoring kode
-- Perubahan perilaku sistem
+Gunakan Red–Green–Refactor untuk fitur, bug, atau perubahan perilaku yang memiliki skenario regresi otomatis. Jika perubahan sudah ditulis saat pemeriksaan dimulai, pertahankan perubahan tersebut dan buktikan tes akan gagal pada baseline yang aman jika tersedia.
 
-**Pengecualian (Wajib Izin User):**
-- Prototipe sekali pakai (throwaway prototype)
-- File konfigurasi polos
-- Kode yang di-generate otomatis oleh tool
+Untuk refactoring yang mempertahankan perilaku, jalankan tes relevan sebelum dan sesudah perubahan. Tambahkan tes karakterisasi jika perilaku yang terdampak belum tercakup. Untuk dokumentasi, copy statis, layout, konfigurasi sederhana, dan file hasil codegen, pilih pemeriksaan yang sesuai dengan dampaknya melalui `verification-before-completion`. Jika tes otomatis tidak dapat dijalankan, verifikasi melalui pemeriksaan yang tersedia dan laporkan keterbatasannya.
 
 ## CONTEXT
 - Context Memory: `.agents/rules/project-context.md`

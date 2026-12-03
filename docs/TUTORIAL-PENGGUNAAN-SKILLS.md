@@ -15,10 +15,10 @@ Panduan ini adalah referensi operasional master untuk seluruh **33 Skills di rep
 
 ---
 
-## 🏛️ 1. Arsitektur & Prinsip Zero Manual Invocation
+## 🏛️ 1. Arsitektur dan Pemicu Skill
 
 * **Single Source of Truth:** Seluruh skills bersumber dari [`.agents/skills/`](../.agents/skills).
-* **Zero Manual Invocation:** Anda **TIDAK PERLU** memanggil skill pendukung (seperti TDD, Clean Code, atau Verification) secara manual. Cukup panggil alur kerja tingkat tinggi (`/scaffold-*`), maka seluruh skill terkait akan **otomatis aktif dan terkunci di balik layar**.
+* **Pemicu skill pendukung.** Panggil command yang sesuai. Agen memilih skill pendukung dari tabel pemicu di `.agents/rules/project-standards.md` sesuai jenis pekerjaan.
 * **Bahasa Percakapan:** Seluruh interaksi, status, kuis, pertanyaan klarifikasi, dan laporan disajikan dalam **Bahasa Indonesia**. Kode dan nama file tetap dalam Bahasa Inggris.
 
 ---
@@ -34,9 +34,9 @@ Untuk setiap pengembangan fitur baru atau perbaikan besar, ikuti urutan 6 tahap 
         ↓
 [3. PLANNING]         ➜  /scaffold-plan        (Uraikan desain ➔ docs/plans/YYYY-MM-DD-*-1.md)
         ↓
-[4. EXECUTION]        ➜  /scaffold-execute     (Eksekusi Batch ➔ TDD ➔ Verifikasi Empiris)
+[4. EXECUTION]        ➜  /scaffold-execute     (Eksekusi batch dan verifikasi sesuai risiko)
         ↓
-[5. CODE REVIEW]      ➜  /scaffold-review      (Audit Standar Kode, Konvensi, & OWASP)
+[5. CODE REVIEW]      ➜  /scaffold-review      (Tinjau regresi dan risiko pada diff)
         ↓
 [6. FINISH & COMMIT]  ➜  /scaffold-finish      (Verifikasi Tes Akhir ➔ Merge / PR ➔ /scaffold-commit)
 ```
@@ -72,13 +72,13 @@ Untuk setiap pengembangan fitur baru atau perbaikan besar, ikuti urutan 6 tahap 
 ---
 
 #### 3. `scaffold-plan`
-* **Fungsi:** Mengurai dokumen desain menjadi tugas-tugas teknis atomik (*bite-sized*, 2–5 menit per task) dengan alur pengujian TDD 4 langkah.
+* **Fungsi:** Mengurai desain menjadi tugas dengan hasil yang bisa diamati, area kode, dependensi, dan cara verifikasi. Untuk fitur fullstack, satu tugas bisa mencakup jalur UI, API, dan penyimpanan yang menghasilkan satu perilaku.
 * **Kapan Dipakai:** Setelah dokumen desain dari `/scaffold-brainstorm` disetujui.
 * **Contoh Prompt:**
   ```text
   /scaffold-plan
   ```
-* **Skills Otomatis Dimuat:** `technical-constitution`, `test-driven-development`, `sequential-thinking`, `knowledge-searching`, `database-design`, `api-contract-sync`.
+* **Skill pendukung.** Gunakan panduan kontrak atau database jika area tersebut berubah. Gunakan panduan riset saat ada ketidakpastian.
 * **Deliverable:** File rencana implementasi di `docs/plans/YYYY-MM-DD-<fitur>-1.md`.
 
 ---
@@ -86,14 +86,14 @@ Untuk setiap pengembangan fitur baru atau perbaikan besar, ikuti urutan 6 tahap 
 ### 🔵 Tahap Eksekusi & Pengujian
 
 #### 4. `scaffold-execute`
-* **Fungsi:** Mengeksekusi tugas-tugas dari rencana kerja dalam batch terkontrol (default: 3 task per batch) dengan penegakan TDD ketat dan verifikasi terminal empiris.
+* **Fungsi:** Melanjutkan rencana dari tugas pertama yang siap dikerjakan. Ukuran bawaan batch adalah tiga tugas. Jika Anda meminta seluruh plan, agen melanjutkan antarbatch tanpa perintah ulang.
 * **Kapan Dipakai:** Ketika file plan di `docs/plans/` sudah siap dieksekusi.
 * **Contoh Prompt:**
   ```text
-  /scaffold-execute untuk Plan: docs/plans/2026-09-12-sync-intervals-1.md
+  /scaffold-execute Lanjutkan docs/plans/2026-09-12-sync-intervals-1.md sampai selesai.
   ```
-* **Skills Otomatis Dimuat:** `executing-plans`, `test-driven-development`, `verification-before-completion`, `clean-code-standards`, `technical-constitution`, `database-design`, `api-contract-sync`, `frontend-design`, `subagent-driven-development`.
-* **Deliverable:** Kode produksi terverifikasi dengan unit tests pass (exit code 0), dan task plan dicentang `[x]`.
+* **Verifikasi.** Pilih pemeriksaan sesuai dampak. Untuk dialog, cek keyboard dan fokus. Untuk layout, gunakan viewport yang terkait. Untuk perubahan API, cek handler dan consumer.
+* **Deliverable.** Tugas ditandai `[x]` setelah kriteria penerimaannya terpenuhi. Bukti pemeriksaan, hambatan, dan langkah berikutnya dicatat pada bagian `## Progres` di plan yang sama.
 
 ---
 
@@ -105,8 +105,8 @@ Untuk setiap pengembangan fitur baru atau perbaikan besar, ikuti urutan 6 tahap 
   ```text
   /scaffold-review
   ```
-* **Skills Otomatis Dimuat:** `clean-code-standards`, `technical-constitution`, `requesting-code-review`, `receiving-code-review`, `verification-before-completion`.
-* **Deliverable:** Laporan Code Review berbobot: Critical 🔴, Warning 🟡, Info 🔵, dengan rekomendasi Approve atau Request Changes.
+* **Cakupan.** Tinjau PR terhadap merge base atau periksa perubahan lokal staged, unstaged, dan file baru yang relevan. Muat panduan domain sesuai temuan.
+* **Deliverable.** Temuan terurut berdasarkan dampak, dengan lokasi, skenario pemicu, arah perbaikan, dan apakah perlu diperbaiki sebelum merge. Jika ada plan atau spesifikasi, gunakan kriteria penerimaannya sebagai dasar review.
 
 ---
 

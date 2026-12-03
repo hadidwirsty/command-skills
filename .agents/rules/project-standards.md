@@ -17,10 +17,10 @@ Contoh penyesuaian wajib:
 Kode program, nama variabel, schema database, tipe TypeScript, rute API internal, path file, dan commit message tetap menggunakan **Bahasa Inggris**. Nama branch, SHA commit, log terminal, dan payload JSON tetap dalam bentuk aslinya.
 
 ## 2. Standar Integritas & Anti-AI Slop
-- **Minimal Change Principle:** Ubah hanya baris atau fungsi yang relevan dengan tugas. Dilarang melakukan refactoring massal, restrukturisasi file, atau memperbarui dependensi yang tidak diminta.
-- **Evidence-Based Execution:** Jangan menganggap stack/konvensi — verifikasi dari file project yang sebenarnya (`package.json`, `go.mod`, config files) sebelum berasumsi.
-- **Strict Scope Boundary:** Jangan mengubah file di luar cakupan tugas tanpa konfirmasi eksplisit. Jangan tinggalkan *dead code*, *stub code*, fungsi *placeholder*, atau komentar deskriptif basi yang menduplikasi kode.
-- **Empirical Verification:** Dilarang mengklaim fitur selesai, bug teratasi, atau tes berhasil tanpa bukti eksekusi perintah verifikasi yang nyata (linter, unit test, build check). Jika tes tidak tersedia, laporkan secara transparan.
+- **Perubahan minimal.** Batasi perubahan pada hasil yang diminta. Gunakan pola, helper, dan dependensi yang sudah tersedia jika cocok. Tambahan abstraksi harus menyelesaikan kebutuhan nyata dalam perubahan ini.
+- **Bukti dari workspace.** Anggap Context Memory sebagai peta awal. Konfirmasi path, simbol, kontrak, versi dependensi, dan perintah yang menentukan keputusan dari source, tipe, manifest, lockfile, atau konfigurasi aktif. Tandai asumsi yang masih memengaruhi keputusan.
+- **Batas cakupan.** Jangan perluas tugas tanpa persetujuan pengguna. Periksa perubahan sendiri untuk kode mati, placeholder, fallback yang menyembunyikan error, dan komentar yang mengulang kode.
+- **Klaim berdasarkan hasil.** Gunakan `verification-before-completion` untuk melaporkan hasil pemeriksaan aktual, kegagalan, dan keterbatasan.
 
 ## 3. Batasan Izin Operasional
 - **Git Safety & Working Tree Protection:**
@@ -35,13 +35,22 @@ Kode program, nama variabel, schema database, tipe TypeScript, rute API internal
 ## 4. Context Memory
 Context lengkap project (tech stack, arsitektur, dev commands) disimpan di `.agents/rules/project-context.md`. Jalankan `/scaffold-onboard` sekali di awal untuk generate/perbarui file ini.
 
-## 5. Pemicu Skill Otomatis (Wajib Dibaca Sesuai Tugas)
-Jangan baca untuk pertanyaan ringan/baca-saja; WAJIB baca `SKILL.md` (di `~/.gemini/config/skills/<nama>/SKILL.md` atau `.agents/skills/<nama>/SKILL.md`) beserta `references/` yang relevan begitu kondisi berikut terpenuhi:
-- **Menulis/mengubah kode produksi** → `clean-code-standards`
-- **Menyentuh arsitektur, API, DB, config, error handling, atau keamanan** → `technical-constitution`
-- **Menambah fitur atau memperbaiki bug berlogika** → `test-driven-development` (sebelum menulis kode produksi)
-- **Merancang/merombak tampilan visual UI, landing page, dashboard, atau copy UI** → `frontend-design`
-- **Sebelum mengklaim tugas selesai atau tes lulus** → `verification-before-completion`
+## 5. Pemicu Skill
+
+Muat command yang diminta pengguna. Pilih skill pendukung dari tabel berdasarkan fase tugas dan perubahan yang nyata. Jika satu skill menyediakan tabel referensi, buka bagian yang relevan.
+
+| Kondisi | Skill |
+|---|---|
+| Perlu memahami konvensi kode atau memeriksa temuan terkait konvensi | `clean-code-standards` |
+| Menilai dampak arsitektur, error handling, konfigurasi, keamanan, atau keandalan | `technical-constitution` |
+| Mengubah kontrak request/response API atau menemukan ketidaksinkronan kontrak | `api-contract-sync` |
+| Mendesain, mengubah, atau meninjau skema, migrasi, atau indeks | `database-design` |
+| Merancang tampilan visual atau UI copy | `frontend-design` |
+| Mengimplementasikan perubahan perilaku dengan skenario yang bisa diuji otomatis | `test-driven-development` |
+| Ada ketidakpastian dokumentasi, API pustaka, atau contoh implementasi | `knowledge-searching` |
+| Memerlukan penalaran bertahap untuk keputusan kompleks dengan beberapa dependensi | `sequential-thinking` |
+| Meminta review independen atau mengevaluasi feedback yang diterima | `requesting-code-review` saat meminta, `receiving-code-review` saat menerima |
+| Akan melaporkan pekerjaan selesai, perbaikan berhasil, atau hasil pemeriksaan | `verification-before-completion` |
 
 ## 6. Skills & Slash Commands yang Tersedia
 Ketik `/` di Agent chat untuk lihat daftar lengkap. Yang sering dipakai: `/scaffold-plan`, `/scaffold-execute`, `/scaffold-review`, `/scaffold-commit`, `/scaffold-debug`.

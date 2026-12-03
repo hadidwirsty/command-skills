@@ -1,72 +1,74 @@
 # Context Memory — command-skills
-_Last updated: 2026-12-02_
+_Last updated: 2026-12-03_
 
-## Project Overview
-Repository **sumber master (Single Source of Truth)** berisi skills dan rules untuk ekosistem AI coding: Antigravity IDE/CLI. Tidak ada kode program produksi di sini — isinya murni file konfigurasi dan instruksi AI agent. Seluruh legacy workflow telah dimigrasikan menjadi standar modern **Antigravity 2.0 Skills** dengan dukungan first-class slash commands (`/<skill-name>`).
+## Gambaran Proyek
 
-## Tech Stack
+Repositori ini adalah sumber utama definisi skill dan aturan untuk Antigravity IDE dan CLI. Alur kerja lama di `.agents/workflows/` telah dipindahkan ke skill Antigravity 2.0. Pengguna dapat memanggil skill secara eksplisit dengan `/<nama-skill>`, dan agen dapat memuat skill berdasarkan tugas serta pemicu di `project-standards.md`.
 
-| Category | Tool / Format | Keterangan |
-|---|---|---|
-| Language | Markdown + YAML | Format file utama; tidak ada kode program |
-| Antigravity Skills | `.agents/skills/*/SKILL.md` | Standar utama; 33 skills (22 foundation + 11 scaffold); auto-trigger & slash commands |
-| Antigravity Rules | `.agents/rules/*.md` | Always-on standing rules per workspace |
-| Version Control | Git | Dilacak di GitHub (`https://github.com/hadidwirsty/command-skills.git`) |
+## Stack dan Dependensi
 
-## Architecture
+| Komponen | Peran |
+|---|---|
+| Markdown dengan frontmatter YAML | Definisi 33 skill (22 foundation dan 11 `scaffold-*`), aturan, serta dokumentasi |
+| Bash dan Python 3 | Utilitas `unvibe`. Skrip Python memakai pustaka standar |
+| Git | Kontrol versi dengan remote `origin` di repositori GitHub `hadidwirsty/command-skills` |
 
-**Style:** Unified Skills Architecture — satu standar tunggal berbasis direktori skill Antigravity 2.0.
-Seluruh kemampuan (perencanaan, eksekusi, audit, testing, edukasi) dikemas dalam bentuk direktori `.agents/skills/<name>/` yang memuat `SKILL.md` inti dan opsional folder `references/` untuk pemuatan bertahap (*progressive disclosure*).
+Repositori ini tidak memiliki frontend, backend, database, ORM, manifest paket, lockfile, atau konfigurasi CI. Contoh dan templat untuk Go, TypeScript, dan Python dipakai di proyek tempat skill dijalankan.
 
-**Distribusi:** Skills di-deploy ke sistem global via Symbolic Link:
-- `~/.gemini/config/skills/` (Antigravity Global)
-- `~/.agents/skills/` (Global Fallback)
+## Arsitektur dan Titik Masuk
 
-## Directory Structure
+Setiap skill berdiri sendiri di `.agents/skills/<nama>/`. Agen membaca `SKILL.md` sebagai titik masuk, lalu membuka berkas pendukung yang relevan sesuai rujukan di dalamnya. Direktori `references/` memuat panduan tambahan, `assets/` menyimpan templat dan runner latihan, dan `scripts/` pada `unvibe` berisi utilitas latihan. `sequential-thinking` menyimpan contoh di `resources/`.
 
-```
+`.agents/rules/project-standards.md` menetapkan aturan global **Always On**, termasuk bahasa percakapan, batasan Git, dan pemicu skill otomatis. `.agents/rules/project-context.md` menyimpan konteks repositori dan diperbarui lewat `/scaffold-onboard`.
+
+### Distribusi global
+
+- Skill didistribusikan melalui symlink di `~/.gemini/config/skills/` (Antigravity IDE dan CLI) serta `~/.agents/skills/` (cadangan global).
+- `~/.gemini/GEMINI.md` dan `~/.gemini/config/rules/project-standards.md` menunjuk ke `.agents/rules/project-standards.md`.
+- Context Memory ini disimpan di repositori. Konfigurasi yang diperiksa tidak mendefinisikan mirror untuk file ini.
+
+## Struktur Direktori
+
+```text
 command-skills/
-├── .agents/                    → Antigravity (IDE, 2.0 desktop, CLI)
-│   ├── rules/                  → Standing rules per workspace
-│   │   ├── project-standards.md → Always-on rule (bahasa, standar wajib, batasan)
-│   │   └── project-context.md  → Context Memory ini (ditulis/diperbarui berkala)
-│   └── skills/                 → 33 Skills (22 Foundation + 11 Scaffold; core + references/)
-├── docs/                       → Panduan operasional (TUTORIAL-PENGGUNAAN-SKILLS.md)
-├── LICENSES/                   → Salinan lisensi penuh referensi pihak ketiga
-├── THIRD_PARTY_NOTICES.md      → Daftar atribusi & permalink sumber pihak ketiga
-├── README.md                   → Dokumentasi master repositori
-└── .gitignore                  → Git configuration
+├── .agents/
+│   ├── rules/                       Aturan global dan Context Memory
+│   └── skills/                      33 definisi skill dengan berkas pendukung sesuai kebutuhan
+├── docs/
+│   └── TUTORIAL-PENGGUNAAN-SKILLS.md  Panduan alur kerja dan contoh pemanggilan
+├── LICENSES/                        Teks lisensi referensi pihak ketiga
+├── THIRD_PARTY_NOTICES.md           Atribusi, sumber, dan lisensi referensi
+├── README.md                        Indeks skill dan panduan pemasangan
+└── .gitignore                       Artefak lokal yang diabaikan Git
 ```
 
-## Code Conventions
+## Konvensi
 
-- **File naming:** `kebab-case` untuk semua folder skill (mis. `scaffold-plan`, `clean-code-standards/`)
-- **Skill format:** Semua `SKILL.md` wajib punya frontmatter `name:` dan `description:` (YAML) — dibaca agent untuk auto-trigger dan slash commands
-- **Command naming:** Prefix `scaffold-` untuk skills yang berperan sebagai perintah alur kerja (mis. `scaffold-plan`, `scaffold-commit`)
-- **Bahasa output:** Semua output percakapan agent dalam Bahasa Indonesia; kode & identifier teknis dalam Bahasa Inggris
-- **TDD Mandatory:** Siklus Red-Green-Refactor wajib di setiap pembuatan fitur atau perbaikan kode
+- Nama direktori skill memakai `kebab-case`. Skill untuk perintah alur kerja memakai awalan `scaffold-`.
+- `SKILL.md` diawali frontmatter YAML dengan `name` yang sesuai dengan direktori dan `description` yang menjelaskan kapan skill dipakai.
+- Percakapan agen memakai Bahasa Indonesia. Kode, identifier teknis, dan pesan commit memakai Bahasa Inggris.
+- `technical-constitution/SKILL.md` memuat standar arsitektur, pengujian, keamanan, dan keandalan. `clean-code-standards/SKILL.md` memuat konvensi penulisan kode lintas ekosistem. Keduanya berada di `.agents/skills/`.
+- Pembuatan fitur dan perbaikan kode mengikuti siklus Red–Green–Refactor. `verification-before-completion` menetapkan pemeriksaan yang mendukung klaim hasil.
+- `.agents/rules/project-standards.md` mengatur perlindungan perubahan pengguna dan persetujuan untuk commit atau push.
 
-## External Integrations
+## Perintah Pengembangan
 
-| Service | Purpose | Integration Method |
-|---|---|---|
-| Antigravity IDE & CLI | Platform AI utama | File `.agents/skills/`, `.agents/rules/` |
-| Intervals.icu | Integrasi MCP sports coaching | Tools MCP `intervals-icu` |
+Tidak ada perintah dev server, build, lint, typecheck, atau test suite di tingkat repositori. Jalankan `git diff --check` untuk memeriksa spasi pada perubahan yang belum masuk staging.
 
-## Environment Variables
+Utilitas berikut dijalankan dari root repositori untuk latihan `unvibe`. Ganti argumen dalam huruf kapital dengan jalur file atau direktori latihan.
 
-Tidak ada. Repository ini adalah koleksi file konfigurasi statis — tidak ada runtime, server, atau environment variables.
+| Perintah | Fungsi |
+|---|---|
+| `bash .agents/skills/unvibe/scripts/quick_validate.sh DIREKTORI_LATIHAN` | Periksa struktur latihan tunggal atau bertahap. |
+| `python3 .agents/skills/unvibe/scripts/render_notes.py --config KONFIG_JSON` | Tulis Markdown ke stdout. Arahkan hasilnya ke `notes.md` di direktori latihan. |
+| `python3 .agents/skills/unvibe/scripts/update_index.py --notes JALUR_NOTES_MD` | Buat atau perbarui `.unvibe/INDEX.md` dari frontmatter `notes.md`. Gunakan `--index` untuk menentukan lokasi indeks. |
 
-## Key Files
+Dari direktori latihan yang sudah dibuat, `./run.sh` menjalankan pengujian dengan runner latihan yang sesuai (Vitest, `go test`, atau pytest). Dependensi runner mengikuti lingkungan proyek tempat latihan dibuat.
 
-- `.agents/rules/project-standards.md` — Standing rule workspace (bahasa, standar wajib, batasan); di-set **Always On**
-- `.agents/rules/project-context.md` — File ini (Context Memory)
-- `.agents/skills/technical-constitution/SKILL.md` — Standar teknis arsitektur, testing, keamanan, dan keandalan kode; dirujuk oleh semua skill eksekusi
-- `.agents/skills/clean-code-standards/SKILL.md` — Konvensi kode fullstack universal
-- `.agents/skills/scaffold-onboard/SKILL.md` — Skill onboarding yang dijalankan pertama kali di project baru
+## Lingkungan dan Integrasi
 
-## Known Decisions & Constraints
+Repositori tidak memerlukan variabel lingkungan. `.gitignore` mengecualikan `.env`, `.env.*`, `.mentor/`, `docs/plans/`, dan `docs/debugging/`.
 
-- **Single Source of Truth:** Folder `command-skills/.agents/skills/` adalah sumber kebenaran mutlak. Direktori global sistem (`~/.gemini/config/skills/`) dihubungkan melalui symlink.
-- **Depresiasi Workflows:** Antigravity 2.0 tidak lagi menggunakan format `.agents/workflows/*.md`. Seluruh kemampuan telah diintegrasikan menjadi Skills.
-- **Git Tracking:** Repositori dilacak di GitHub dengan konfigurasi identitas personal (`hadidwirsty` / `<EMAIL_ANDA>`).
+README mencatat `running-coach-analysis` dan `training-load-analysis` sebagai skill global yang memakai MCP Intervals.icu. Keduanya berada di instalasi Antigravity global, di luar 33 skill yang dilacak di repositori.
+
+Catatan dari Context Memory sebelumnya menyebut identitas Git personal `hadidwirsty`. Identitas commit berasal dari konfigurasi Git lokal.

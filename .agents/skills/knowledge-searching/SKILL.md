@@ -20,12 +20,12 @@ Retrieves implementation knowledge to inform decision-making across the software
 
 ### 1. Workspace Context Searching
 Before searching the web, ALWAYS understand the local context of the project.
-- **Identify Dependencies:** Read dependency files like `package.json`, `go.mod`, `requirements.txt`, or `pom.xml` to understand what libraries and versions are currently being used.
+- **Identify dependencies.** Check manifests and lockfiles for the resolved version where available. Inspect existing call sites, installed type declarations, or package source to confirm the symbol, import path, and signature relevant to the task.
 - **Read Local Documentation:** Check for and read local documentation files such as `README.md`, `ARCHITECTURE.md`, or any files within the `docs/` directory to understand the existing project guidelines and setup.
 
 ### 2. External Research
 When local context is insufficient or specific external knowledge is required, use the **WebSearch** tool.
-- Search for official documentation, implementation patterns, and code examples.
+- Use official documentation or upstream source for the project's version. Check version and feature availability before using a method or option. Link only sources you opened and checked.
 - Use Web Search to resolve specific technical blockers or find best practices for the libraries identified in the workspace context.
 
 ## Query Guidelines
@@ -49,4 +49,4 @@ When local context is insufficient or specific external knowledge is required, u
 **MANDATORY:** All code examples, patterns, and implementations found via External Research MUST be verified before use.
 - **Architectural Alignment:** Ensure the external code aligns with the existing project architecture.
 - **Security & Standards:** Verify that the code does not violate any security guidelines, coding standards, or architectural rules defined in `.agents/skills/technical-constitution/SKILL.md`.
-- Do not blindly copy-paste code; adapt it to fit the established patterns and constitution of the current workspace.
+- If the applicable version or symbol is still unconfirmed, record what is missing. Use a verified project pattern if it meets the requirement. Treat unverified examples as research context.

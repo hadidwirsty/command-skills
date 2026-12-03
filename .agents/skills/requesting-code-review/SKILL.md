@@ -30,14 +30,13 @@ Seluruh output percakapan — laporan review dan instruksi — WAJIB menggunakan
 
 ## Langkah Meminta Review
 
-### 1. Dapatkan Git Commit SHA
-```bash
-BASE_SHA=$(git rev-parse HEAD~1)
-HEAD_SHA=$(git rev-parse HEAD)
-```
+### 1. Tentukan cakupan
 
-### 2. Pemicuan Review
-Panggil sub-agent review atau periksa diff antara `BASE_SHA` dan `HEAD_SHA` terhadap kriteria:
+Sertakan tujuan perubahan, kriteria penerimaan, dan cakupan yang akan ditinjau. Untuk PR atau branch fitur, berikan base dan head. Untuk pekerjaan lokal, sebutkan perubahan staged, unstaged, atau file baru yang relevan. Gunakan aturan cakupan dari `scaffold-review`.
+
+### 2. Minta review
+
+Delegasikan kepada reviewer jika tersedia dan diizinkan, atau lakukan review langsung. Tinjau cakupan tersebut terhadap kriteria:
 - Kepatuhan spesifikasi (apakah fitur sesuai permintaan?)
 - Kualitas kode & standar konvensi (`clean-code-standards`)
 - Pengujian & penanganan error.

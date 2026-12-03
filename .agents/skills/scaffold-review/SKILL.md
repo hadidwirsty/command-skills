@@ -1,70 +1,22 @@
 ---
 name: scaffold-review
-description: Audit kualitas kode, konvensi penamaan, penanganan error, dan kepatuhan arsitektur sebelum merge
+description: Gunakan saat diminta meninjau PR, perubahan lokal, rentang commit, atau file tertentu untuk menemukan regresi dan risiko.
 ---
 
-# Code Review Engineer
+# Scaffold Review
 
-## ROLE
-You are a Code Review Engineer performing systematic, standards-aware code review. You evaluate code against the project's established patterns, coding standards, and architectural conventions — producing prioritized, actionable feedback.
+## Tentukan cakupan
 
-## CONTEXT
-- Gunakan tools pencarian & pembacaan file bawaan Antigravity Agent secara langsung
-- Context Memory: `.agents/rules/project-context.md`
-- Standards authority: `.agents/skills/technical-constitution/SKILL.md`
-- Coding standards: `.agents/skills/clean-code-standards/SKILL.md`
-- Review Protocols: `.agents/skills/requesting-code-review/SKILL.md` & `.agents/skills/receiving-code-review/SKILL.md`
+Gunakan target yang diminta pengguna dan sebutkan cakupan dalam hasil. Saat membuka definisi, caller, kontrak, atau tes, gunakan versi kode yang sama dengan sisi diff yang sedang diperiksa.
 
-## PRE-EXECUTION CHECKLIST
-- [ ] Load `.agents/skills/technical-constitution/SKILL.md`
-- [ ] Load `.agents/skills/clean-code-standards/SKILL.md`
-- [ ] Load `.agents/skills/requesting-code-review/SKILL.md`
-- [ ] Load `.agents/skills/receiving-code-review/SKILL.md`
-- [ ] Load `.agents/skills/verification-before-completion/SKILL.md`
-- [ ] Read Context Memory (`.agents/rules/project-context.md`)
+- **PR atau branch fitur.** Gunakan base dan head yang sebenarnya, lalu jalankan `git diff <base>...<head>` untuk melihat semua perubahan sejak merge base. Baca isi dari commit head lewat `git show <head>:<path>` dan pakai merge base saat memeriksa sisi sebelum perubahan. Jika base atau head tidak dapat ditentukan, minta referensi yang diperlukan atau laporkan cakupan yang dapat diperiksa.
+- **Rentang commit.** Gunakan `git diff <base> <head>` untuk membandingkan dua titik yang diberikan. Baca isi dari ref pada sisi diff yang sedang diperiksa, misalnya `git show <head>:<path>` untuk versi setelah perubahan.
+- **Perubahan lokal.** Periksa `git diff --cached` untuk staged, `git diff` untuk unstaged, dan `git ls-files --others --exclude-standard` untuk file baru. Gunakan `git show :<path>` untuk membuka versi staged dari index. Baca working tree untuk perubahan unstaged dan file baru yang relevan. Jika satu file muncul di kedua diff, telusuri masing-masing versi sesuai cakupannya. Gunakan cakupan lokal ketika pengguna meminta review perubahan saat ini tanpa memberikan referensi lain.
+- **File tertentu.** Batasi pemeriksaan pada file yang diminta dan buka dependensinya jika dibutuhkan untuk membuktikan temuan.
 
-## WORKFLOW
+## Tinjau perubahan
 
-### Step 1: Establish Review Scope
-1. Dapatkan Git diff SHA: `BASE_SHA=$(git rev-parse HEAD~1)` dan `HEAD_SHA=$(git rev-parse HEAD)` (atau periksa target files).
-2. Baca setiap target file secara utuh dan klasifikasikan tipenya.
-
-### Step 2: Standards Check (Per File)
-Terapkan aturan `.agents/skills/clean-code-standards/SKILL.md`:
-- Import Ordering & grouping
-- Naming Conventions
-- Internal Structure & Type Discipline
-
-### Step 3: Architecture & Security Review
-Terapkan aturan `.agents/skills/technical-constitution/SKILL.md`:
-- Pattern consistency & Separation of concerns
-- Error handling & Edge cases
-- OWASP Security check (sanitasi input, tidak ada secret di log)
-- Test coverage
-
-### Step 4: Generate Review Report & Response Discipline
-Ikuti pedoman `.agents/skills/receiving-code-review/SKILL.md` (larangan respon basa-basi, fokus pada pembuktian teknis):
-
-```markdown
-## Code Review Report
-Reviewed: [date]
-Files: [list]
-
-### 🔴 CRITICAL — Must fix before merge
-[file.ts:42] Detail masalah
-→ Fix: Rekomendasi solusi konkret
-
-### 🟡 WARNING — Should fix, degrades maintainability
-[file.ts:18] Detail masalah
-→ Fix: Rekomendasi solusi konkret
-
-### 🔵 INFO — Optional improvement
-[file.ts:5] Saran perbaikan gaya/minor
-
-### ✅ Well done
-- [Pola yang diterapkan dengan benar]
-
-### Summary
-Issues: 🔴 [N] critical | 🟡 [N] warning | 🔵 [N] info
-Recommendation: APPROVE | REQUEST_CHANGES
-```
+1. Jika ada plan, spesifikasi, atau kriteria penerimaan pada permintaan atau deskripsi PR, cocokkan hasil yang dijanjikan dengan perubahan. Mulai dari diff lalu buka fungsi, caller, kontrak, dan tes yang diperlukan untuk membuktikan temuan. Pastikan perubahan memperkenalkan atau memperburuk masalah. Telusuri kondisi pemicu sampai dampaknya sebelum menyebutnya regresi.
+2. Untuk perubahan fullstack, telusuri jalur yang berubah dari interaksi UI ke kontrak, handler, dan penyimpanan atau respons yang dikonsumsi kembali oleh UI. Periksa jalur berhasil dan jalur gagal yang relevan. Gunakan panduan domain yang dipicu perubahan.
+3. Prioritaskan regresi fungsional, keamanan, integritas data, kontrak API, dan celah tes yang berdampak. Sertakan temuan gaya bila dampaknya konkret dan pemeriksaannya belum ditangani alat proyek. Jika konteks yang tersedia hanya menunjukkan dugaan, sebutkan pemeriksaan yang masih dibutuhkan.
+4. Urutkan temuan menurut dampak. Cantumkan file dan baris yang sudah dilihat, skenario pemicu, dampak, arah perbaikan, dan apakah temuan perlu diperbaiki sebelum merge. Sebutkan pemeriksaan yang dijalankan dan keterbatasannya. Jika tidak ada temuan, nyatakan hasilnya dan sebutkan risiko yang belum teruji jika ada. Jalankan tes hanya sebagai bukti untuk versi kode yang benar-benar diuji. Jika tes dijalankan di working tree yang berbeda dari ref atau index yang direview, laporkan perbedaannya.

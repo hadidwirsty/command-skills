@@ -1,23 +1,10 @@
 ---
 name: using-superpowers
-description: Gunakan saat memulai percakapan atau menerima tugas baru — menentukan cara menemukan dan mengaktifkan skill yang relevan sebelum mengambil tindakan apa pun.
+description: Gunakan saat memulai tugas untuk memilih command atau skill pendukung berdasarkan perubahan yang diminta.
 ---
 
 # Using Superpowers
 
-## Overview
-
-**Picu skill yang relevan SEBELUM melakukan tindakan atau memberikan respon apa pun.**
-
-<EXTREMELY-IMPORTANT>
-Jika kamu merasa ada peluang bahkan sebesar 1% bahwa sebuah skill berlaku untuk apa yang sedang kamu kerjakan, kamu WAJIB memanggil skill tersebut.
-Ini tidak bisa ditawar.
-</EXTREMELY-IMPORTANT>
-
-## Aturan Utama
-
-1. **Picu Skill Sebelum Bertindak:** Baca dan aktifkan skill yang relevan sebelum menulis kode, mencari file, atau menjawab pertanyaan.
-2. **Prioritas Skill:**
-   - **Skill Proses (Process Skills):** `brainstorming`, `subagent-driven-development`, `debugging-protocol`, `test-driven-development` mendahului skill implementasi.
-   - **Skill Implementasi (Implementation Skills):** `frontend-design`, `database-design`, `api-contract-sync` mengeksekusi detail teknisnya.
-3. **Pengumuman:** Sebutkan secara singkat skill apa yang digunakan sebelum memulai eksekusi.
+1. Jika pengguna memanggil skill atau command secara eksplisit, baca `SKILL.md` tersebut.
+2. Gunakan tabel **Pemicu Skill** di Project Standards sebagai rujukan pemuatan skill pendukung. Agen Antigravity dapat memakai aturan global yang sudah dimuat atau membaca sumbernya di `~/.gemini/config/rules/project-standards.md`. Pada repositori Command Skills, sumbernya ada di `.agents/rules/project-standards.md`.
+3. Kenali jenis tugas dan area yang terdampak sebelum memilih referensi. Gunakan isi yang sudah ada dalam konteks sesi, dan baca ulang jika sumbernya berubah atau detailnya perlu diperiksa. Panggil panduan proses tambahan saat kondisi pemicunya terpenuhi.

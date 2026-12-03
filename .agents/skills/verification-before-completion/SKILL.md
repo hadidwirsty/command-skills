@@ -1,45 +1,22 @@
 ---
 name: verification-before-completion
-description: Gunakan saat akan mengklaim pekerjaan selesai, diperbaiki, atau lulus tes — SEBELUM membuat commit atau melaporkan ke user. Memaksa bukti eksekusi perintah verifikasi empiris.
+description: Gunakan sebelum melaporkan pekerjaan selesai, perbaikan berhasil, atau hasil pemeriksaan.
 ---
 
 # Verification Before Completion
 
-## Overview
+Pilih pemeriksaan berdasarkan perubahan dan perintah yang dipakai proyek. Jalankan pemeriksaan terarah selama iterasi, lalu perluas cakupan jika perubahan menyentuh modul bersama, beberapa consumer, atau jalur kritis.
 
-**Prinsip Utama:** *Evidence before claims, always* (Bukti empiris sebelum klaim, selalu).
+| Perubahan | Pemeriksaan |
+|---|---|
+| Copy, dokumentasi, format, atau konfigurasi sederhana | Periksa diff dan gunakan pemeriksaan format, skema, atau konfigurasi yang relevan jika tersedia. |
+| Perilaku UI atau logika bisnis | Jalankan tes regresi untuk skenario yang berubah, termasuk kegagalan yang relevan. |
+| Layout, keyboard, fokus, atau interaksi UI yang perlu diamati di browser | Buka [verifikasi browser](references/browser-verification.md) bila alat tersedia dan penggunaannya diizinkan. |
+| Kontrak API | Verifikasi perilaku handler dan consumer yang terdampak. Jalankan codegen, typecheck, atau tes integrasi sesuai mekanisme kontrak proyek. |
+| Migrasi atau otorisasi | Uji data atau akses yang sah dan jalur gagal yang relevan. Untuk migrasi, periksa kompatibilitas dengan data lama dan strategi pemulihan yang ditetapkan proyek. |
 
-<HARD-GATE>
-JANGAN PERNAH MENGKLAIM TUGAS/FITUR SELESAI TANPA BUKTI EKSEKUSI PERINTAH VERIFIKASI TERBARU.
-Asumsi, firasat, atau hasil eksekusi masa lalu BUKAN bukti valid.
-</HARD-GATE>
+## Bukti hasil
 
-## Alur Gate Function (5 Langkah Wajib)
-
-Sebelum menyatakan status atau mengekspresikan bahwa pekerjaan selesai:
-
-1. **IDENTIFIKASI (IDENTIFY):** Tentukan perintah verifikasi tercepat dan paling terarah (*targeted*) untuk perubahan ini:
-   - **Targeted Scope (Wajib saat iterasi task):** Uji file spesifik yang diubah (misal: `npx tsc --noEmit`, `npm test path/to/file.test.ts`, atau `go test ./pkg/modified/...`). Dilarang menjalankan full test suite seluruh repo di setiap perubahan 1 baris.
-   - **No Auto-Browser / Screenshot:** Verifikasi visual via browser webview dan screenshot **HANYA** dijalankan jika diminta secara eksplisit oleh user. Untuk task rutin, verifikasi kode di terminal sudah cukup.
-2. **JALANKAN (RUN):** Eksekusi perintah targeted LENGKAP & TERBARU di terminal.
-3. **BACA (READ):** Periksa output konsol, cek exit code 0, dan hitung jumlah kegagalan.
-4. **VERIFIKASI (VERIFY):** Apakah output mengonfirmasi klaim?
-   - Jika **TIDAK**: Laporkan kondisi sebenarnya beserta bukti errornya.
-   - Jika **YA**: Sajikan klaim BERSAMA dengan bukti outputnya.
-5. **KLAIM (CLAIM):** Baru nyatakan pekerjaan selesai setelah langkah 1-4 dipenuhi. Full regression test suite seluruh proyek cukup dijalankan di akhir saat `/scaffold-finish`.
-
-## Tabel Bukti Wajib vs Klaim
-
-| Klaim | Bukti Wajib | Yang TIDAK Cukup (Dilarang) |
-|---|---|---|
-| Tes Lulus | Output perintah tes: `0 failures, exit code 0` | Eksekusi sebelumnya, "seharusnya lulus" |
-| Linter Bersih | Output linter: `0 errors, 0 warnings` | Pengecekan sebagian, asumsi ide |
-| Build Sukses | Output perintah build: `exit code 0` | Hanya linter pass, log terlihat bagus |
-| Bug Diperbaiki | Perintah tes skenario bug: `PASS` | Kode diubah, berasumsi bug hilang |
-| PR / Branch Siap | `git status` bersih, `git diff` sesuai | Agent melaporkan "sukses" |
-
-## Red Flags (DILARANG Digunakan Saat Laporkan Pekerjaan)
-
-- Menggunakan kata: *"seharusnya sudah bisa"*, *"sepertinya sudah aman"*, *"mungkin sudah fix"*
-- Melaporkan selesai tanpa menyertakan snippet output terminal atau path log.
-- Mengabaikan error linter/warning dengan anggapan "tidak penting".
+- Setelah perubahan terakhir yang relevan, jalankan pemeriksaan dari direktori proyek yang benar. Baca keluaran dan kode keluar, serta cek bahwa tes atau skenario yang dimaksud benar-benar dijalankan. Untuk browser, catat hasil yang diamati.
+- Laporkan perintah atau skenario dan statusnya sebagai **lulus**, **gagal**, **terhalang**, atau **belum dijalankan**. Kode keluar nol dengan nol tes atau skenario yang dilewati tidak membuktikan perilaku lulus. Laporkan cakupan pemeriksaan yang benar-benar selesai.
+- Jika pemeriksaan terhalang, jalankan pemeriksaan lain yang sah dan sebutkan perilaku yang belum terverifikasi. Tandai kegagalan sebagai masalah yang sudah ada hanya jika ada bukti dari baseline yang sebanding.

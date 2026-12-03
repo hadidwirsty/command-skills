@@ -42,9 +42,9 @@ Setiap pengembangan fitur atau proyek baru mengikuti alur 5 tahap terstruktur de
         ↓
 [2. PLANNING]           ➜  /scaffold-plan        (Spesifikasi ➔ Tugas Bite-sized di docs/plans/*.md)
         ↓
-[3. EXECUTION & TDD]    ➜  /scaffold-execute     (Eksekusi Batch ➔ TDD ➔ Verifikasi Empiris)
+[3. EKSEKUSI]          ➜  /scaffold-execute     (Eksekusi batch dan verifikasi sesuai risiko)
         ↓
-[4. CODE REVIEW]        ➜  /scaffold-review      (Audit Standar Kode & Kepatuhan Arsitektur)
+[4. CODE REVIEW]        ➜  /scaffold-review      (Tinjau regresi dan risiko pada diff)
         ↓
 [5. FINISH & COMMIT]    ➜  /scaffold-finish      (Verifikasi Tes Akhir ➔ Local Merge / PR ➔ Commit)
 ```
@@ -59,9 +59,9 @@ Semua perintah dapat dipicu dengan mengetik `/` di chat Antigravity IDE atau ter
 |---|---|---|
 | **`/scaffold-onboard`** | Analisis project baru & buat Context Memory (`.agents/rules/project-context.md`). | Dijalankan **1x di awal** saat membuka proyek baru. |
 | **`/scaffold-brainstorm`** | Eksplorasi ide, klarifikasi kebutuhan, dan buat dokumen desain. | **Sebelum pekerjaan kreatif apa pun** (fitur/komponen baru). |
-| **`/scaffold-plan`** | Uraikan spesifikasi/desain menjadi tugas teknis *bite-sized* berbasis TDD. | Setelah dokumen desain disetujui di `/scaffold-brainstorm`. |
-| **`/scaffold-execute`** | Eksekusi tugas dari rencana kerja dalam batch terkontrol dengan TDD ketat. | Ketika dokumen rencana kerja (`docs/plans/*.md`) sudah siap. |
-| **`/scaffold-review`** | Audit kualitas kode, konvensi penamaan, dan kepatuhan arsitektur. | Sebelum mengklaim fitur selesai atau sebelum merge. |
+| **`/scaffold-plan`** | Uraikan desain menjadi tugas dengan hasil, area kode, dependensi, dan verifikasi. | Setelah dokumen desain disetujui di `/scaffold-brainstorm`. |
+| **`/scaffold-execute`** | Lanjutkan tugas dari status di plan dan verifikasi hasil tiap batch. | Ketika dokumen rencana kerja (`docs/plans/*.md`) sudah siap. |
+| **`/scaffold-review`** | Tinjau PR, perubahan lokal, atau file tertentu untuk menemukan regresi dan risiko. | Sebelum mengklaim fitur selesai atau sebelum merge. |
 | **`/scaffold-finish`** | Verifikasi tes akhir, integrasi branch (Local merge / PR), dan perapian. | Ketika implementasi fitur selesai dan seluruh tes lulus. |
 | **`/scaffold-commit`** | Hasilkan pesan commit yang mematuhi standar *Conventional Commits*. | Sebelum membuat git commit untuk perubahan di staging. |
 | **`/scaffold-debug`** | Sesi debugging hipotesis-terstruktur untuk bug sulit atau flaky test. | Saat terjadi bug misterius atau kegagalan sistemik. |
@@ -157,8 +157,8 @@ Terdiri dari **22 Foundation Skills** di repositori ini ditambah **2 Global-Only
 ### Skenario 4: Membangun Fitur Baru Dari Nol
 ```text
 1. /scaffold-brainstorm <ide fitur>   ➔ Diskusikan konsep & buat dokumen spesifikasi desain
-2. /scaffold-plan                    ➔ Uraikan desain menjadi tugas teknis bite-sized (TDD)
-3. /scaffold-execute                 ➔ Eksekusi plan dalam batch terkontrol
+2. /scaffold-plan                    ➔ Susun tugas dan cara memverifikasinya
+3. /scaffold-execute                 ➔ Lanjutkan plan dari tugas siap berikutnya
 4. /scaffold-review                  ➔ Audit kualitas kode & standar teknis
 5. /scaffold-finish                  ➔ Verifikasi tes akhir & merge branch
 ```
