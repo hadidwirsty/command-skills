@@ -37,6 +37,8 @@ Context lengkap project (tech stack, arsitektur, dev commands) disimpan di `.age
 
 ## 5. Pemicu Skill
 
+Sebelum memulai tugas non-trivial atau berpindah fase kerja, rujuk `using-agent-skills` dan `using-superpowers` untuk memilih lalu membaca `SKILL.md` dari semua skill yang relevan (termasuk `antislop` untuk pekerjaan UI), kemudian sebutkan secara singkat daftar skill yang dimuat sebelum mengeksekusi langkah pertama.
+
 Muat command yang diminta pengguna. Pilih skill pendukung dari tabel berdasarkan fase tugas dan perubahan yang nyata. Jika satu skill menyediakan tabel referensi, buka bagian yang relevan.
 
 | Kondisi | Skill |
